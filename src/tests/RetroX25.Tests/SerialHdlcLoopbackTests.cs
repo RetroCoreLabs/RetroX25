@@ -74,6 +74,19 @@ namespace RetroX25.Tests
         }
 
         /// <summary>
+        /// Puts a board that the search switched to HDLCGW back on XMSGGW.
+        /// </summary>
+        [OneTimeTearDown]
+        public void PutTheBoardsBack()
+        {
+            string done = GatewayBench.Restore();
+            if (done.Length > 0)
+            {
+                TestContext.Progress.WriteLine("gateway boards afterwards: " + done);
+            }
+        }
+
+        /// <summary>
         /// One end of the line: an open serial port with the framing on top. It sends a body as one HDLC frame and
         /// returns the bodies it receives, with the checksum checked and removed.
         /// </summary>

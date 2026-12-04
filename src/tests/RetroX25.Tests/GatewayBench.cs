@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.IO.Ports;
 using System.Text;
+using System.Threading;
 
 namespace RetroX25.Tests
 {
@@ -32,9 +33,8 @@ namespace RetroX25.Tests
     /// Options, all environment variables:
     ///  - HDLC_COM_A and HDLC_COM_B name the two ports and skip the search (both boards are still asked HELLO).
     ///  - HDLC_COM_SKIP is a comma list of ports never to open (another program's port, a board that must not be touched).
-    ///  - HDLC_NO_CONFIG = 1 reads the settings but changes nothing on the boards.
-    /// A board on XMSGGW is only reported. Switching it to HDLCGW from here (FIRMWARE SWITCH) left the ESP32 board in
-    /// its download mode in about half the runs on 2026-12-04; the cause is not found yet (BUGS.md).
+    ///  - HDLC_NO_CONFIG = 1 reads the settings but changes nothing on the boards (no speed change, no firmware switch).
+    /// A board on XMSGGW is switched to HDLCGW when a second frame board is needed, and back afterwards (see Restore).
     /// </para>
     /// <para>
     /// The search runs once per test run; the result is kept.
@@ -44,6 +44,13 @@ namespace RetroX25.Tests
     {
         private static readonly object s_lock = new object();
         private static BenchResult? s_result;
+        private static readonly List<Switched> s_switched = new List<Switched>();
+
+        private sealed class Switched
+        {
+            public string Port = string.Empty;
+            public bool LinkWasUp;
+        }
 
         /// <summary>
         /// One board that answered HELLO.
@@ -121,6 +128,7 @@ namespace RetroX25.Tests
             }
 
             List<Board> usable = new List<Board>();
+            List<Board> xmsg = new List<Board>();
             for (int i = 0; i < ports.Count; i++)
             {
                 Board? board = Probe(ports[i], lineBaud, configure, out string note);
@@ -129,7 +137,22 @@ namespace RetroX25.Tests
                 {
                     usable.Add(board);
                 }
+                else if (board != null && board.Name == "XMSGGW")
+                {
+                    xmsg.Add(board);
+                }
+            }
 
+            // A board running XMSGGW is switched to HDLCGW (its other firmware slot) when one more frame board is
+            // needed, and switched back by Restore when the tests are done (Ronny's choice, 2026-12-04).
+            for (int i = 0; i < xmsg.Count && usable.Count < 2 && configure; i++)
+            {
+                Board? switched = SwitchToHdlcgw(xmsg[i], lineBaud, out string note);
+                report.Append(note).Append("; ");
+                if (switched != null)
+                {
+                    usable.Add(switched);
+                }
             }
 
             if (usable.Count == 2)
@@ -147,6 +170,127 @@ namespace RetroX25.Tests
         }
 
         /// <summary>
+        /// Puts every board that was switched to HDLCGW back on XMSGGW, and starts its XMSG link again when it was up
+        /// before. Call once when the tests are done.
+        /// </summary>
+        /// <returns>
+        /// What was done, for the test output; empty when nothing was switched.
+        /// </returns>
+        public static string Restore()
+        {
+            lock (s_lock)
+            {
+                StringBuilder report = new StringBuilder();
+                for (int i = 0; i < s_switched.Count; i++)
+                {
+                    Switched sw = s_switched[i];
+                    RunCommand(sw.Port, "FIRMWARE SWITCH");
+                    Board? back = WaitFor(sw.Port, "XMSGGW", 0, 40000);
+                    if (back == null)
+                    {
+                        report.Append(sw.Port + " did not come back as XMSGGW after FIRMWARE SWITCH; ");
+                        continue;
+                    }
+
+                    if (sw.LinkWasUp)
+                    {
+                        RunCommand(sw.Port, "LINK START");
+                    }
+
+                    report.Append(sw.Port + " back on " + back.Name + " " + back.Version + (sw.LinkWasUp ? ", LINK START sent" : string.Empty) + "; ");
+                }
+
+                s_switched.Clear();
+                return report.ToString();
+            }
+        }
+
+        /// <summary>
+        /// Restarts an XMSGGW board into HDLCGW with FIRMWARE SWITCH and waits until HDLCGW answers HELLO.
+        /// </summary>
+        /// <remarks>
+        /// The board keeps a newly started firmware only after it has run 10 s ("on trial", HDLCGW docs/INSTALL.md), so
+        /// the port is not opened before that (see WaitFor). Whether its XMSG link was up is read from STAT first, so
+        /// Restore can start it again (XMSGGW does not bring a dropped link back by itself).
+        /// </remarks>
+        private static Board? SwitchToHdlcgw(Board xmsggw, int lineBaud, out string note)
+        {
+            string? stat = RunCommand(xmsggw.Port, "STAT");
+            bool linkWasUp = stat != null && stat.Contains("up,", StringComparison.Ordinal);
+            RunCommand(xmsggw.Port, "FIRMWARE SWITCH");
+            Board? board = WaitFor(xmsggw.Port, "HDLCGW", lineBaud, 40000);
+            if (board == null)
+            {
+                note = xmsggw.Port + " did not answer as HDLCGW after FIRMWARE SWITCH";
+                return null;
+            }
+
+            s_switched.Add(new Switched { Port = xmsggw.Port, LinkWasUp = linkWasUp });
+            note = board + ", switched from XMSGGW for the tests";
+            return board;
+        }
+
+        private static void WaitOutTrial()
+        {
+            Thread.Sleep(12000);
+        }
+
+        /// <summary>
+        /// Waits for a restarting board to come back on its port and answer HELLO with the given firmware name.
+        /// </summary>
+        private static Board? WaitFor(string portName, string name, int lineBaud, int timeoutMs)
+        {
+            // Do not open the port while the new firmware is on trial: the board says "if it restarts within 10 s, the
+            // board comes back here", so nothing may restart it in that time.
+            WaitOutTrial();
+            long end = Environment.TickCount64 + timeoutMs;
+            while (Environment.TickCount64 < end)
+            {
+                if (Array.IndexOf(SerialPort.GetPortNames(), portName) >= 0)
+                {
+                    Board? board = Probe(portName, lineBaud == 0 ? 307200 : lineBaud, lineBaud != 0, out _);
+                    if (board != null && board.Name == name)
+                    {
+                        return board;
+                    }
+                }
+
+                Thread.Sleep(1000);
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Opens a port, runs one console command and closes it. Null when the port cannot be opened or nothing
+        /// answers (FIRMWARE SWITCH may restart the board before its answer is sent).
+        /// </summary>
+        private static string? RunCommand(string portName, string command)
+        {
+            SerialPort port = new SerialPort { PortName = portName, BaudRate = 307200, ReadTimeout = 50, WriteTimeout = 2000, DtrEnable = true, RtsEnable = true };
+            try
+            {
+                port.Open();
+                return new ControlLink(port).Command(command, 3000);
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.IO.IOException || ex is InvalidOperationException)
+            {
+                return null;
+            }
+            finally
+            {
+                try
+                {
+                    port.Dispose();
+                }
+                catch (Exception)
+                {
+                    // The board restarted and its USB port went away.
+                }
+            }
+        }
+
+        /// <summary>
         /// Asks one port HELLO; for a board that passes frames, reads its line speed and sets it when it is wrong.
         /// </summary>
         private static Board? Probe(string portName, int lineBaud, bool configure, out string note)
@@ -160,8 +304,8 @@ namespace RetroX25.Tests
 
                 // DTR and RTS both on, set before Open, as the HDLC Gateway tool does (its SerialTransport says why:
                 // the ESP32 Arduino core reads DTR/RTS changes as signals, and one order of them restarts the board into
-                // its ROM download mode; the rule is in SerialHdlcLoopbackTests). Every opener in these tests uses the
-                // same setting.
+                // its ROM download mode; the rule is in SerialHdlcLoopbackTests). Every opener in these tests, and
+                // RetroIO's switch serial port since 2026-12-04, uses the same setting.
                 DtrEnable = true,
                 RtsEnable = true,
             };
@@ -207,7 +351,7 @@ namespace RetroX25.Tests
 
                 if (!board.PassesFrames)
                 {
-                    note = board + (board.Name == "XMSGGW" ? " (an XMSG node, does not pass frames; FIRMWARE SWITCH on its console starts HDLCGW)" : " (not a frame gateway)");
+                    note = board + (board.Name == "XMSGGW" ? " (an XMSG node, does not pass frames)" : " (not a frame gateway)");
                     return board;
                 }
 

@@ -5,7 +5,11 @@ then the entry moves to "Fixed" with the commit.
 
 ## Open
 
-### B1 - Switching an ESP32 gateway board from the tests leaves it in its download mode (2026-12-04)
+Nothing open.
+
+## Fixed
+
+### B1 - Fixed 2026-12-04 - Switching an ESP32 gateway board from the tests leaves it in its download mode (2026-12-04)
 
 **What happens.** The serial line tests (`SerialHdlcLoopbackTests`) need two boards that pass raw frames. When
 the ESP32 board runs XMSGGW, its XMSG-node firmware, it has to be switched to HDLCGW, the other firmware slot, with
@@ -23,18 +27,23 @@ Each time it was brought back with `esptool --before no-reset --after hard-reset
 - The line tests opened their ports with DTR on and RTS off. The board search, RetroIO's serial ports and the
   HDLC Gateway tool use both on. Every opener in the tests now uses both on, and the board still went to download
   mode once after that change, right after the test with hardware flow control (`rtscts`). With that flow
-  control the Windows driver turns RTS on and off by itself. That is a guess at the cause, not a finding.
+  control the Windows driver turns RTS on and off by itself. That was a guess, and it was wrong: see the cause
+  below.
 - `FIRMWARE SWITCH` sent through the HDLC Gateway tool (`hdlc-loopback.exe --command`) switched cleanly 4 times
   out of 4, both ways.
 - One full run with the switch worked: the board was switched to HDLCGW and all 8 line tests passed.
 
-**State.** The tests only report a board on XMSGGW and skip. They never switch it. The switch code is not in
-the repository.
+**Cause, found by measuring.** Each line test was run on its own, with the USB id checked after each one. The
+five tests on the test's own port opener (both on) left the board running. The first test through RetroIO's
+switch serial port (`HdlcSerialSwitchPort`), `ACallCrossesTheSerialTrunk_AndDataRoundTrips`, passed, but the
+board was in download mode afterwards, two runs out of two. That port opened with DTR on and RTS off.
 
-**Next.** Measure on the bench, one step at a time with a `FIRMWARE` check and the USB id after each: every port
-open and close the search makes, then each line test on its own, to find which step walks the control lines
-through that row.
+**Fix.** RetroIO 88c8b3f: the switch serial port sets RTS on as well when there is no flow control. After it,
+the same test 3 times in a row, the two link tests and the whole fixture left the board running. Then, with
+the switch back in the tests, 4 full runs from XMSGGW: each switched the board to HDLCGW, ran the 8 tests
+(8 passed on the run where the count was read) and put it back on XMSGGW. Every time the board was running
+afterwards, with no "did not start".
 
-## Fixed
+Which line changes Windows and .NET make when a port opens was not measured. The rule in the core and the
+before/after runs are the evidence.
 
-Nothing yet.
