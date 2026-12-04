@@ -1,0 +1,40 @@
+# Known problems
+
+How an entry is closed: the cause is found and shown, a test or a measured run that failed before passes after,
+then the entry moves to "Fixed" with the commit.
+
+## Open
+
+### B1 - Switching an ESP32 gateway board from the tests leaves it in its download mode (2026-12-04)
+
+**What happens.** The serial line tests (`SerialHdlcLoopbackTests`) need two boards that pass raw frames. When
+the ESP32 board runs XMSGGW, its XMSG-node firmware, it has to be switched to HDLCGW, the other firmware slot, with
+the console command `FIRMWARE SWITCH`. Sent from the test code and switched back afterwards, the board was left in
+the chip's ROM download mode (USB id 303A:0002, a new COM port, no firmware running) in about half of the runs on
+2026-12-04: five times in total. Twice the switch back to XMSGGW did not stick. The board then reported
+"did not start the last time, the board went back", which means it restarted within its 10 second trial.
+Each time it was brought back with `esptool --before no-reset --after hard-reset run`, which writes nothing.
+
+**What is known.**
+
+- The rule that sends the board to download mode is in the ESP32 Arduino core, `cores/esp32/USBCDC.cpp`,
+  `_onLineState` (core 3.3.12): the USB control lines in the states RTS only, both on, DTR only, both off, in a
+  row with no other state between them.
+- The line tests opened their ports with DTR on and RTS off. The board search, RetroIO's serial ports and the
+  HDLC Gateway tool use both on. Every opener in the tests now uses both on, and the board still went to download
+  mode once after that change, right after the test with hardware flow control (`rtscts`). With that flow
+  control the Windows driver turns RTS on and off by itself. That is a guess at the cause, not a finding.
+- `FIRMWARE SWITCH` sent through the HDLC Gateway tool (`hdlc-loopback.exe --command`) switched cleanly 4 times
+  out of 4, both ways.
+- One full run with the switch worked: the board was switched to HDLCGW and all 8 line tests passed.
+
+**State.** The tests only report a board on XMSGGW and skip. They never switch it. The switch code is not in
+the repository.
+
+**Next.** Measure on the bench, one step at a time with a `FIRMWARE` check and the USB id after each: every port
+open and close the search makes, then each line test on its own, to find which step walks the control lines
+through that row.
+
+## Fixed
+
+Nothing yet.

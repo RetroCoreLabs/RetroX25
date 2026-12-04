@@ -33,6 +33,8 @@ namespace RetroX25.Tests
     ///  - HDLC_COM_A and HDLC_COM_B name the two ports and skip the search (both boards are still asked HELLO).
     ///  - HDLC_COM_SKIP is a comma list of ports never to open (another program's port, a board that must not be touched).
     ///  - HDLC_NO_CONFIG = 1 reads the settings but changes nothing on the boards.
+    /// A board on XMSGGW is only reported. Switching it to HDLCGW from here (FIRMWARE SWITCH) left the ESP32 board in
+    /// its download mode in about half the runs on 2026-12-04; the cause is not found yet (BUGS.md).
     /// </para>
     /// <para>
     /// The search runs once per test run; the result is kept.
@@ -127,6 +129,7 @@ namespace RetroX25.Tests
                 {
                     usable.Add(board);
                 }
+
             }
 
             if (usable.Count == 2)
@@ -155,10 +158,12 @@ namespace RetroX25.Tests
                 ReadTimeout = 50,
                 WriteTimeout = 2000,
 
-                // The ESP32-S2 restarts into its download mode on some DTR/RTS changes (see SerialHdlcLoopbackTests);
-                // set them once, the same way the tests do.
+                // DTR and RTS both on, set before Open, as the HDLC Gateway tool does (its SerialTransport says why:
+                // the ESP32 Arduino core reads DTR/RTS changes as signals, and one order of them restarts the board into
+                // its ROM download mode; the rule is in SerialHdlcLoopbackTests). Every opener in these tests uses the
+                // same setting.
                 DtrEnable = true,
-                RtsEnable = false,
+                RtsEnable = true,
             };
 
             try

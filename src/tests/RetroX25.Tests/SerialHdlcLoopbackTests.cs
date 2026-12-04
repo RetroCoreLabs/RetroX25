@@ -26,8 +26,8 @@ namespace RetroX25.Tests
     /// </summary>
     /// <remarks>
     /// <para>
-    /// The hardware (checked 2026-11-14): COM10 is an ESP32 board (HDLCGW 0.3.5), COM18 is a Pico (RC422Dev), the line
-    /// between them runs at 307200 bit/s, and both ports are USB so the speed setting on the COM port itself does
+    /// The hardware (checked 2026-11-14): an ESP32 board (HDLCGW 0.3.5) and a Pico (RC422Dev) whose lines are wired
+    /// together; the line between them runs at 307200 bit/s, and both ports are USB so the speed setting on the COM port itself does
     /// nothing. Each frame is a flag (0x7E), the body with 0x7E and 0x7D escaped by 0x7D and the original byte XOR 0x20,
     /// the 16-bit checksum, and a closing flag. A frame of up to 1024 bytes including the checksum works both ways, so a
     /// body of up to 1022 bytes.
@@ -103,10 +103,14 @@ namespace RetroX25.Tests
                     // The ESP32 board (HDLCGW firmware) restarts into the chip's download mode (USB id 303A:0002, no
                     // answer) when DTR and RTS change in the order RTS only, both on, DTR only, both off, or when the port
                     // is set to 1200 bit/s (Arduino ESP32 core USBCDC.cpp, told to us by the firmware session
-                    // 2026-11-14; it happened here on the first runs). So set them once to DTR on, RTS off and never touch
-                    // them again, and never use 1200.
+                    // 2026-11-14; it happened here on the first runs). The exact rule, read in the core's USBCDC.cpp
+                    // _onLineState (3.3.12): the states RTS only, both on, DTR only, both off, in a row with no other
+                    // state between, restart into the download mode. Until 2026-12-04 this port used DTR on, RTS off,
+                    // while the gateway search, RetroIO's serial ports and the HDLC Gateway tool use both on; opening
+                    // one after the other walked the lines through that row and left the board in download mode four
+                    // times that day. So every opener uses the same setting, both on, set before Open; and never 1200.
                     DtrEnable = true,
-                    RtsEnable = false,
+                    RtsEnable = true,
                 };
 
                 try
