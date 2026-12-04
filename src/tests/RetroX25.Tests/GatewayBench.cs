@@ -43,43 +43,8 @@ namespace RetroX25.Tests
     internal static class GatewayBench
     {
         private static readonly object s_lock = new object();
-        private static BenchResult? s_result;
         private static readonly List<Switched> s_switched = new List<Switched>();
-
-        private sealed class Switched
-        {
-            public string Port = string.Empty;
-            public bool LinkWasUp;
-        }
-
-        /// <summary>
-        /// One board that answered HELLO.
-        /// </summary>
-        internal sealed class Board
-        {
-            public string Port = string.Empty;
-            public string Name = string.Empty;
-            public string Version = string.Empty;
-            public int MaxFrame;
-            public int Baud;
-
-            public bool PassesFrames => Name == "HDLCGW" || Name == "RC422Dev";
-
-            public override string ToString()
-            {
-                return Port + " = " + Name + " " + Version + (Baud > 0 ? ", line " + Baud + " bit/s" : string.Empty);
-            }
-        }
-
-        /// <summary>
-        /// What the search found: the two ports to use, or why there are none.
-        /// </summary>
-        internal sealed class BenchResult
-        {
-            public string? PortA;
-            public string? PortB;
-            public string Report = string.Empty;
-        }
+        private static BenchResult? s_result;
 
         /// <summary>
         /// Finds the two boards and sets their line speed, once per test run.
@@ -429,7 +394,8 @@ namespace RetroX25.Tests
         {
             private readonly SerialPort _port;
             private readonly byte[] _buffer = new byte[4096];
-            private readonly List<byte> _frame = new List<byte>();
+            private readonly byte[] _frame = new byte[8192];
+            private int _frameLength;
             private bool _escaped;
             private byte _nextId = 1;
 
@@ -502,24 +468,26 @@ namespace RetroX25.Tests
                 body[body.Length - 2] = (byte)crc;
                 body[body.Length - 1] = (byte)(crc >> 8);
 
-                List<byte> wire = new List<byte>(body.Length * 2 + 2) { 0x7E };
+                // Worst case every byte is escaped: two bytes each, plus the two flags.
+                byte[] wire = new byte[body.Length * 2 + 2];
+                int n = 0;
+                wire[n++] = 0x7E;
                 for (int i = 0; i < body.Length; i++)
                 {
                     byte b = body[i];
                     if (b == 0x7E || b == 0x7D || b < 0x20)
                     {
-                        wire.Add(0x7D);
-                        wire.Add((byte)(b ^ 0x20));
+                        wire[n++] = 0x7D;
+                        wire[n++] = (byte)(b ^ 0x20);
                     }
                     else
                     {
-                        wire.Add(b);
+                        wire[n++] = b;
                     }
                 }
 
-                wire.Add(0x7E);
-                byte[] bytes = wire.ToArray();
-                _port.Write(bytes, 0, bytes.Length);
+                wire[n++] = 0x7E;
+                _port.Write(wire, 0, n);
             }
 
             /// <summary>
@@ -547,8 +515,8 @@ namespace RetroX25.Tests
                     byte b = _buffer[0];
                     if (b == 0x7E)
                     {
-                        byte[] frame = _frame.ToArray();
-                        _frame.Clear();
+                        byte[] frame = _frame.AsSpan(0, _frameLength).ToArray();
+                        _frameLength = 0;
                         _escaped = false;
                         if (frame.Length >= 6 && frame[0] == 0xFE && Crc(frame) == 0)
                         {
@@ -564,7 +532,12 @@ namespace RetroX25.Tests
                         continue;
                     }
 
-                    _frame.Add(_escaped ? (byte)(b ^ 0x20) : b);
+                    // A frame longer than the buffer is not a control frame; it is dropped at the next flag.
+                    if (_frameLength < _frame.Length)
+                    {
+                        _frame[_frameLength++] = _escaped ? (byte)(b ^ 0x20) : b;
+                    }
+
                     _escaped = false;
                 }
 
@@ -588,6 +561,84 @@ namespace RetroX25.Tests
 
                 return register;
             }
+        }
+
+        /// <summary>
+        /// A board the search switched to HDLCGW, to be put back by Restore.
+        /// </summary>
+        private sealed class Switched
+        {
+            /// <summary>
+            /// The COM port of the switched board.
+            /// </summary>
+            public string Port = string.Empty;
+
+            /// <summary>
+            /// Whether its XMSG link was up before the switch, so Restore sends LINK START.
+            /// </summary>
+            public bool LinkWasUp;
+        }
+
+        /// <summary>
+        /// One board that answered HELLO.
+        /// </summary>
+        internal sealed class Board
+        {
+            /// <summary>
+            /// The COM port the board is on.
+            /// </summary>
+            public string Port = string.Empty;
+
+            /// <summary>
+            /// The firmware name from HELLO: HDLCGW, XMSGGW or RC422Dev.
+            /// </summary>
+            public string Name = string.Empty;
+
+            /// <summary>
+            /// The firmware version from HELLO.
+            /// </summary>
+            public string Version = string.Empty;
+
+            /// <summary>
+            /// The largest frame the board takes, from HELLO.
+            /// </summary>
+            public int MaxFrame;
+
+            /// <summary>
+            /// The line speed from BAUD, bit/s; 0 when not read.
+            /// </summary>
+            public int Baud;
+
+            /// <summary>
+            /// True for a firmware that passes raw frames between USB and the line.
+            /// </summary>
+            public bool PassesFrames => Name == "HDLCGW" || Name == "RC422Dev";
+
+            public override string ToString()
+            {
+                return Port + " = " + Name + " " + Version + (Baud > 0 ? ", line " + Baud + " bit/s" : string.Empty);
+            }
+        }
+
+        /// <summary>
+        /// What the search found: the two ports to use, or why there are none.
+        /// </summary>
+        internal sealed class BenchResult
+        {
+            /// <summary>
+            /// The first port to use, or null when there is no pair.
+            /// </summary>
+            public string? PortA;
+
+            /// <summary>
+            /// The second port to use, or null when there is no pair.
+            /// </summary>
+            public string? PortB;
+
+            /// <summary>
+            /// What every port answered, for the test output and the skip message.
+            /// </summary>
+            public string Report = string.Empty;
         }
     }
 }
