@@ -11,6 +11,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using RetroIO.Link;
+using RetroIO.Link.Lines;
 using RetroIO.Protocols.X25;
 using RetroIO.Protocols.X25.Runtime;
 
@@ -51,6 +52,21 @@ public partial class SerialInterfaceEditDialogViewModel : ObservableObject
     [ObservableProperty]
     private string _remoteMachineId = "";
 
+    // The three X.25 line settings have no default in RetroIO (X.25 2.4.4.1 lets either end start the link, and
+    // which end of a cable is the DTE is a matter of how it is wired), so each starts empty and must be chosen for
+    // an HDLC line.
+    [ObservableProperty]
+    private string _role = "";
+
+    [ObservableProperty]
+    private string _startsLink = "";
+
+    [ObservableProperty]
+    private string _escaping = "";
+
+    // Timer and window values of an existing line, kept as they are (the window does not show them).
+    private HdlcLapbLineOptions? _existingLink;
+
     [ObservableProperty]
     private string _description = "";
 
@@ -76,6 +92,51 @@ public partial class SerialInterfaceEditDialogViewModel : ObservableObject
     /// Available framing methods. Hdlc = RFC 1662 byte stuffing; Slip = RFC 1055 byte stuffing.
     /// </summary>
     public List<string> AvailableFramings { get; } = new() { "Hdlc", "Slip" };
+
+    /// <summary>
+    /// Which end of the X.25 DTE/DCE interface this side of the cable is (HDLC lines only).
+    /// </summary>
+    public List<string> AvailableRoles { get; } = new() { RoleDte, RoleDce };
+
+    /// <summary>
+    /// Who sends the first SABM to set the link up (HDLC lines only).
+    /// </summary>
+    public List<string> AvailableStartsLink { get; } = new() { StartsThisEnd, StartsOtherEnd };
+
+    /// <summary>
+    /// Which bytes are escaped when sending (HDLC lines only).
+    /// </summary>
+    public List<string> AvailableEscaping { get; } = new() { EscapeAll, EscapeFlagOnly };
+
+    /// <summary>
+    /// The text for the DTE role.
+    /// </summary>
+    public const string RoleDte = "DTE";
+
+    /// <summary>
+    /// The text for the DCE role.
+    /// </summary>
+    public const string RoleDce = "DCE";
+
+    /// <summary>
+    /// The text for "this end sends the first SABM".
+    /// </summary>
+    public const string StartsThisEnd = "This end starts the link";
+
+    /// <summary>
+    /// The text for "this end waits for the other end's SABM".
+    /// </summary>
+    public const string StartsOtherEnd = "The other end starts the link";
+
+    /// <summary>
+    /// The text for escaping every byte below 0x20 as well as the flag and the escape.
+    /// </summary>
+    public const string EscapeAll = "Escape every control byte (below 0x20) too";
+
+    /// <summary>
+    /// The text for escaping only the flag 0x7E and the escape 0x7D.
+    /// </summary>
+    public const string EscapeFlagOnly = "Escape only the flag and escape bytes (0x7E, 0x7D)";
 
     /// <summary>
     /// Result of the dialog (null if cancelled).
@@ -130,6 +191,15 @@ public partial class SerialInterfaceEditDialogViewModel : ObservableObject
         Framing = config.Framing.ToString();
         RemoteMachineId = config.RemoteMachineId;
         Description = config.Description;
+
+        HdlcLapbLineOptions? link = config.X25Link;
+        _existingLink = link;
+        if (link != null)
+        {
+            Role = link.Role == HdlcLapbLineRole.Dte ? RoleDte : link.Role == HdlcLapbLineRole.Dce ? RoleDce : "";
+            StartsLink = link.InitiateLinkSetup == true ? StartsThisEnd : link.InitiateLinkSetup == false ? StartsOtherEnd : "";
+            Escaping = link.EscapeControlOctets == true ? EscapeAll : link.EscapeControlOctets == false ? EscapeFlagOnly : "";
+        }
     }
 
     /// <summary>
@@ -161,6 +231,35 @@ public partial class SerialInterfaceEditDialogViewModel : ObservableObject
             return false;
         }
 
+        if (Framing == "Hdlc")
+        {
+            // RetroIO refuses to start an X.25 serial line that has any of these missing, or other than 8 data bits
+            // and no parity; saying so here saves finding out at start.
+            if (string.IsNullOrEmpty(Role))
+            {
+                ValidationError = "Choose whether this end is the DTE or the DCE";
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(StartsLink))
+            {
+                ValidationError = "Choose which end starts the link";
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(Escaping))
+            {
+                ValidationError = "Choose which bytes are escaped";
+                return false;
+            }
+
+            if (DataBits != 8 || Parity != "None")
+            {
+                ValidationError = "An HDLC line needs 8 data bits and no parity";
+                return false;
+            }
+        }
+
         ValidationError = "";
         return true;
     }
@@ -185,7 +284,8 @@ public partial class SerialInterfaceEditDialogViewModel : ObservableObject
                 StopBits = Enum.Parse<System.IO.Ports.StopBits>(StopBits),
                 Framing = Enum.Parse<FramingType>(Framing),
                 RemoteMachineId = RemoteMachineId.Trim(),
-                Description = Description.Trim()
+                Description = Description.Trim(),
+                X25Link = Framing == "Hdlc" ? BuildLink() : null
             };
 
             _logger.LogInformation("Serial interface dialog OK: {Name}", Result.Name);
@@ -197,6 +297,32 @@ public partial class SerialInterfaceEditDialogViewModel : ObservableObject
             ValidationError = $"Error: {ex.Message}";
             _logger.LogError(ex, "Error creating serial interface config");
         }
+    }
+
+    /// <summary>
+    /// Builds the X.25 line settings from the choices, keeping the timer and window values of an existing line.
+    /// </summary>
+    private HdlcLapbLineOptions BuildLink()
+    {
+        HdlcLapbLineOptions link = new HdlcLapbLineOptions(
+            Role == RoleDte ? HdlcLapbLineRole.Dte : HdlcLapbLineRole.Dce,
+            StartsLink == StartsThisEnd)
+        {
+            EscapeControlOctets = Escaping == EscapeAll,
+        };
+
+        HdlcLapbLineOptions? old = _existingLink;
+        if (old != null)
+        {
+            link.T1Ms = old.T1Ms;
+            link.T2Ms = old.T2Ms;
+            link.T3Ms = old.T3Ms;
+            link.N2 = old.N2;
+            link.WindowSize = old.WindowSize;
+            link.ReestablishOnLinkFailure = old.ReestablishOnLinkFailure;
+        }
+
+        return link;
     }
 
     [RelayCommand]

@@ -34,7 +34,7 @@ namespace RetroX25.Desktop.Tests
             File.WriteAllText(_file,
                 "[switch]\ndnic = 2340\nmgmt_port = 0\nmonitor_port = 0\n\n" +
                 "[port.0]\ntype = access\ntransport = xot\nmode = dce\nhost = 127.0.0.1\nport = 0\n\n" +
-                "[port.1]\ntype = trunk\ntransport = hdlc-serial\nmode = dte\ndevice = NO-SUCH-DEVICE-FOR-THE-TEST\nbaud = 9600\n\n" +
+                "[port.1]\ntype = trunk\ntransport = hdlc-serial\nmode = dte\ndevice = NO-SUCH-DEVICE-FOR-THE-TEST\nbaud = 9600\nstarts_link = yes\nescape_control = no\n\n" +
                 "[route.0]\ntype = default\nport = 1\n");
         }
 

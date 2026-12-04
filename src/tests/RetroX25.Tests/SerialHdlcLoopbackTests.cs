@@ -567,6 +567,10 @@ namespace RetroX25.Tests
                 SerialParity = "none",
                 SerialStopBits = 1,
                 SerialFlow = flow,
+
+                // Neither has a default in RetroIO; these are what the serial port did before the settings existed.
+                HdlcStartsLink = true,
+                HdlcEscapeControlOctets = false,
                 LciBase = 1,
                 LciCount = 16,
                 LapbT1Ms = 500,

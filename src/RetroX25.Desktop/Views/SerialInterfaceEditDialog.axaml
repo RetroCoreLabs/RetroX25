@@ -4,7 +4,7 @@
         x:Class="RetroX25.Desktop.Views.SerialInterfaceEditDialog"
         x:DataType="vm:SerialInterfaceEditDialogViewModel"
         Title="{Binding DialogTitle}"
-        Width="500" Height="550"
+        Width="500" Height="650"
         MinWidth="450" MinHeight="500"
         CanResize="false"
         WindowStartupLocation="CenterOwner"
@@ -101,6 +101,41 @@
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Byte-stuffed framing over LAPB: Hdlc (RFC 1662) or Slip (RFC 1055)"
                                FontSize="10"
+                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                </StackPanel>
+
+                <!-- X.25 line settings (HDLC only). None has a default: RetroIO refuses a line without them. -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="X.25 Role (HDLC):"
+                               FontWeight="SemiBold"/>
+                    <ComboBox ItemsSource="{Binding AvailableRoles}"
+                              SelectedItem="{Binding Role}"
+                              HorizontalAlignment="Stretch"/>
+                    <TextBlock Text="Which end of the cable this side is; the other end must be the opposite"
+                               FontSize="10"
+                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Link Start (HDLC):"
+                               FontWeight="SemiBold"/>
+                    <ComboBox ItemsSource="{Binding AvailableStartsLink}"
+                              SelectedItem="{Binding StartsLink}"
+                              HorizontalAlignment="Stretch"/>
+                    <TextBlock Text="Who sends the first SABM; either end may (X.25 2.4.4.1)"
+                               FontSize="10"
+                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Escaping (HDLC):"
+                               FontWeight="SemiBold"/>
+                    <ComboBox ItemsSource="{Binding AvailableEscaping}"
+                              SelectedItem="{Binding Escaping}"
+                              HorizontalAlignment="Stretch"/>
+                    <TextBlock Text="Escape control bytes too when something on the path acts on them (such as XON/XOFF)"
+                               FontSize="10"
+                               TextWrapping="Wrap"
                                Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
                 </StackPanel>
 
