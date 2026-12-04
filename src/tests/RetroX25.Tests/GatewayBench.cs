@@ -64,6 +64,15 @@ namespace RetroX25.Tests
             }
         }
 
+        /// <summary>
+        /// Asks every port (or the two named ones) HELLO, sets the speed, and switches an XMSGGW board when one more frame board is needed.
+        /// </summary>
+        /// <param name="lineBaud">
+        /// The line speed both boards must run at, bit/s.
+        /// </param>
+        /// <returns>
+        /// The two ports, or nulls and the report.
+        /// </returns>
         private static BenchResult Search(int lineBaud)
         {
             BenchResult result = new BenchResult();
@@ -178,6 +187,18 @@ namespace RetroX25.Tests
         /// the port is not opened before that (see WaitFor). Whether its XMSG link was up is read from STAT first, so
         /// Restore can start it again (XMSGGW does not bring a dropped link back by itself).
         /// </remarks>
+        /// <param name="xmsggw">
+        /// The board found running XMSGGW.
+        /// </param>
+        /// <param name="lineBaud">
+        /// The line speed the board must run at, bit/s.
+        /// </param>
+        /// <param name="note">
+        /// What happened, for the report.
+        /// </param>
+        /// <returns>
+        /// The board running HDLCGW, or null when it did not come back as HDLCGW.
+        /// </returns>
         private static Board? SwitchToHdlcgw(Board xmsggw, int lineBaud, out string note)
         {
             string? stat = RunCommand(xmsggw.Port, "STAT");
@@ -195,6 +216,9 @@ namespace RetroX25.Tests
             return board;
         }
 
+        /// <summary>
+        /// Waits 12 s, longer than the 10 s a newly started firmware is on trial.
+        /// </summary>
         private static void WaitOutTrial()
         {
             Thread.Sleep(12000);
@@ -203,6 +227,21 @@ namespace RetroX25.Tests
         /// <summary>
         /// Waits for a restarting board to come back on its port and answer HELLO with the given firmware name.
         /// </summary>
+        /// <param name="portName">
+        /// The COM port the board comes back on.
+        /// </param>
+        /// <param name="name">
+        /// The firmware name HELLO must report.
+        /// </param>
+        /// <param name="lineBaud">
+        /// The line speed to read and set; 0 reads nothing and changes nothing.
+        /// </param>
+        /// <param name="timeoutMs">
+        /// How long to keep trying after the trial wait, in milliseconds.
+        /// </param>
+        /// <returns>
+        /// The board, or null when it did not answer as that firmware in time.
+        /// </returns>
         private static Board? WaitFor(string portName, string name, int lineBaud, int timeoutMs)
         {
             // Do not open the port while the new firmware is on trial: the board says "if it restarts within 10 s, the
@@ -230,6 +269,15 @@ namespace RetroX25.Tests
         /// Opens a port, runs one console command and closes it. Null when the port cannot be opened or nothing
         /// answers (FIRMWARE SWITCH may restart the board before its answer is sent).
         /// </summary>
+        /// <param name="portName">
+        /// The COM port of the board.
+        /// </param>
+        /// <param name="command">
+        /// The console command, for example STAT.
+        /// </param>
+        /// <returns>
+        /// The whole answer text, or null.
+        /// </returns>
         private static string? RunCommand(string portName, string command)
         {
             SerialPort port = new SerialPort { PortName = portName, BaudRate = 307200, ReadTimeout = 50, WriteTimeout = 2000, DtrEnable = true, RtsEnable = true };
@@ -258,6 +306,21 @@ namespace RetroX25.Tests
         /// <summary>
         /// Asks one port HELLO; for a board that passes frames, reads its line speed and sets it when it is wrong.
         /// </summary>
+        /// <param name="portName">
+        /// The COM port to ask.
+        /// </param>
+        /// <param name="lineBaud">
+        /// The line speed a frame board must run at, bit/s.
+        /// </param>
+        /// <param name="configure">
+        /// False reads the speed but never changes it.
+        /// </param>
+        /// <param name="note">
+        /// What the port answered, for the report.
+        /// </param>
+        /// <returns>
+        /// The board that answered, or null when nothing usable answered.
+        /// </returns>
         private static Board? Probe(string portName, int lineBaud, bool configure, out string note)
         {
             SerialPort port = new SerialPort
@@ -361,6 +424,12 @@ namespace RetroX25.Tests
         /// The line speed from the BAUD command; both firmwares answer "Current baud rate: 307200". Zero when the answer
         /// has no number.
         /// </summary>
+        /// <param name="link">
+        /// The open control link to the board.
+        /// </param>
+        /// <returns>
+        /// The line speed in bit/s, or 0.
+        /// </returns>
         private static int ReadBaud(ControlLink link)
         {
             string? text = link.Command("BAUD", 3000);
@@ -399,6 +468,12 @@ namespace RetroX25.Tests
             private bool _escaped;
             private byte _nextId = 1;
 
+            /// <summary>
+            /// Uses a port that is already open.
+            /// </summary>
+            /// <param name="port">
+            /// The open serial port of one board.
+            /// </param>
             public ControlLink(SerialPort port)
             {
                 _port = port;
@@ -407,6 +482,15 @@ namespace RetroX25.Tests
             /// <summary>
             /// Runs one console command and returns its whole text, or null on no answer or an error answer.
             /// </summary>
+            /// <param name="command">
+            /// The console command line.
+            /// </param>
+            /// <param name="timeoutMs">
+            /// How long to wait for the last reply chunk, in milliseconds.
+            /// </param>
+            /// <returns>
+            /// The reply text, or null.
+            /// </returns>
             public string? Command(string command, int timeoutMs)
             {
                 byte[]? reply = Request(0x02, Encoding.ASCII.GetBytes(command), timeoutMs);
@@ -417,6 +501,18 @@ namespace RetroX25.Tests
             /// Sends one request and waits for its answer: the HELLO reply payload, or the text of all reply chunks.
             /// Null when nothing comes, the board refuses it, or the reply has the error flag.
             /// </summary>
+            /// <param name="type">
+            /// The control frame type: 0x01 HELLO or 0x02 command.
+            /// </param>
+            /// <param name="payload">
+            /// The request payload.
+            /// </param>
+            /// <param name="timeoutMs">
+            /// How long to wait for the answer, in milliseconds.
+            /// </param>
+            /// <returns>
+            /// The HELLO reply payload or the reply text bytes, or null.
+            /// </returns>
             public byte[]? Request(byte type, byte[] payload, int timeoutMs)
             {
                 byte id = _nextId++;
@@ -456,6 +552,18 @@ namespace RetroX25.Tests
                 return null;
             }
 
+            /// <summary>
+            /// Sends one control frame: the body with its check, byte-stuffed between two flags.
+            /// </summary>
+            /// <param name="type">
+            /// The control frame type.
+            /// </param>
+            /// <param name="id">
+            /// The request id the answer carries back.
+            /// </param>
+            /// <param name="payload">
+            /// The request payload.
+            /// </param>
             private void Send(byte type, byte id, byte[] payload)
             {
                 byte[] body = new byte[payload.Length + 6];
@@ -493,6 +601,12 @@ namespace RetroX25.Tests
             /// <summary>
             /// Reads until one good control frame is complete; data frames from the line are skipped.
             /// </summary>
+            /// <param name="end">
+            /// The tick count (Environment.TickCount64) to give up at.
+            /// </param>
+            /// <returns>
+            /// The whole frame with its check bytes, or null when the time ran out.
+            /// </returns>
             private byte[]? ReadFrame(long end)
             {
                 while (Environment.TickCount64 < end)
@@ -547,6 +661,12 @@ namespace RetroX25.Tests
             /// <summary>
             /// The CRC-16/X.25 register (reflected 0x8408, start 0xFFFF) without the final inversion.
             /// </summary>
+            /// <param name="data">
+            /// The bytes to run through the CRC.
+            /// </param>
+            /// <returns>
+            /// The register after the last byte.
+            /// </returns>
             private static ushort Crc(ReadOnlySpan<byte> data)
             {
                 ushort register = 0xFFFF;
@@ -614,6 +734,12 @@ namespace RetroX25.Tests
             /// </summary>
             public bool PassesFrames => Name == "HDLCGW" || Name == "RC422Dev";
 
+            /// <summary>
+            /// The port, firmware and line speed in one line, for the report.
+            /// </summary>
+            /// <returns>
+            /// The text.
+            /// </returns>
             public override string ToString()
             {
                 return Port + " = " + Name + " " + Version + (Baud > 0 ? ", line " + Baud + " bit/s" : string.Empty);
