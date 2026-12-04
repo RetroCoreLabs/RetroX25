@@ -33,8 +33,11 @@ namespace RetroX25.Tests
     /// body of up to 1022 bytes.
     /// </para>
     /// <para>
-    /// The tests are skipped when the two COM ports do not exist on the machine. To use other ports, set
-    /// <c>HDLC_COM_A</c> and <c>HDLC_COM_B</c>. A port that another program has open fails the test with the reason.
+    /// The ports are found by <see cref="GatewayBench"/>: every COM port is asked HELLO, the two boards that pass raw
+    /// frames (HDLCGW or RC422Dev) are used, and their line speed is read and set to 307200 when it is not. The tests
+    /// are skipped, with what was found, when there are not exactly two. Options: <c>HDLC_COM_A</c> and
+    /// <c>HDLC_COM_B</c> name the ports, <c>HDLC_COM_SKIP</c> lists ports never to open, <c>HDLC_NO_CONFIG=1</c>
+    /// changes nothing on the boards.
     /// </para>
     /// </remarks>
     [TestFixture]
@@ -59,13 +62,15 @@ namespace RetroX25.Tests
         [SetUp]
         public void FindThePorts()
         {
-            _comA = Environment.GetEnvironmentVariable("HDLC_COM_A") ?? "COM10";
-            _comB = Environment.GetEnvironmentVariable("HDLC_COM_B") ?? "COM18";
-            List<string> present = new List<string>(SerialPort.GetPortNames());
-            if (!present.Contains(_comA) || !present.Contains(_comB))
+            GatewayBench.BenchResult bench = GatewayBench.Find((int)LineBaud);
+            if (bench.PortA == null || bench.PortB == null)
             {
-                Assert.Ignore("the serial ports " + _comA + " and " + _comB + " are not on this machine");
+                Assert.Ignore("no pair of HDLC gateway boards: " + bench.Report);
             }
+
+            _comA = bench.PortA;
+            _comB = bench.PortB;
+            TestContext.Progress.WriteLine("gateway boards: " + bench.Report);
         }
 
         /// <summary>

@@ -1,0 +1,444 @@
+//
+// SPDX-License-Identifier: MIT
+// Copyright (c) 1985-2026 Ronny Hansen
+// RetroCore Labs — https://github.com/RetroCoreLabs
+// RetroX25 - Accessing yesterday's X.25 networks with today's standards
+//
+
+using System;
+using System.Collections.Generic;
+using System.IO.Ports;
+using System.Text;
+
+namespace RetroX25.Tests
+{
+    /// <summary>
+    /// Finds the HDLC gateway boards on this machine, reads their settings and sets them up for the serial line tests.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Each COM port gets a HELLO control frame. A board that answers says its firmware name, version and largest
+    /// frame. Only a board that passes raw frames between USB and the line can be used: HDLCGW (ESP32-S2) and RC422Dev
+    /// (Pico). XMSGGW, the other firmware of the ESP32 board, is an XMSG node and does not pass frames, so it is
+    /// reported but not used.
+    /// </para>
+    /// <para>
+    /// Control frames (the gateway protocol, as in the HDLC Gateway tool and libhdlc control_frame): byte-stuffed like
+    /// RFC 1662, body = address 0xFE, type, id, flags, payload, then the CRC-16/X.25 register stored low byte first
+    /// WITHOUT the final inversion, so a good one leaves 0x0000 in the register. Types: 0x01 HELLO (reply 0x81),
+    /// 0x02 console command (reply 0x82 in chunks, flag 0x01 = last chunk, 0x02 = error), 0x86 refused.
+    /// </para>
+    /// <para>
+    /// Options, all environment variables:
+    ///  - HDLC_COM_A and HDLC_COM_B name the two ports and skip the search (both boards are still asked HELLO).
+    ///  - HDLC_COM_SKIP is a comma list of ports never to open (another program's port, a board that must not be touched).
+    ///  - HDLC_NO_CONFIG = 1 reads the settings but changes nothing on the boards.
+    /// </para>
+    /// <para>
+    /// The search runs once per test run; the result is kept.
+    /// </para>
+    /// </remarks>
+    internal static class GatewayBench
+    {
+        private static readonly object s_lock = new object();
+        private static BenchResult? s_result;
+
+        /// <summary>
+        /// One board that answered HELLO.
+        /// </summary>
+        internal sealed class Board
+        {
+            public string Port = string.Empty;
+            public string Name = string.Empty;
+            public string Version = string.Empty;
+            public int MaxFrame;
+            public int Baud;
+
+            public bool PassesFrames => Name == "HDLCGW" || Name == "RC422Dev";
+
+            public override string ToString()
+            {
+                return Port + " = " + Name + " " + Version + (Baud > 0 ? ", line " + Baud + " bit/s" : string.Empty);
+            }
+        }
+
+        /// <summary>
+        /// What the search found: the two ports to use, or why there are none.
+        /// </summary>
+        internal sealed class BenchResult
+        {
+            public string? PortA;
+            public string? PortB;
+            public string Report = string.Empty;
+        }
+
+        /// <summary>
+        /// Finds the two boards and sets their line speed, once per test run.
+        /// </summary>
+        /// <param name="lineBaud">
+        /// The line speed both boards must run at.
+        /// </param>
+        /// <returns>
+        /// The two ports, or nulls and a report saying what was found.
+        /// </returns>
+        public static BenchResult Find(int lineBaud)
+        {
+            lock (s_lock)
+            {
+                s_result ??= Search(lineBaud);
+                return s_result;
+            }
+        }
+
+        private static BenchResult Search(int lineBaud)
+        {
+            BenchResult result = new BenchResult();
+            StringBuilder report = new StringBuilder();
+            List<string> skip = new List<string>((Environment.GetEnvironmentVariable("HDLC_COM_SKIP") ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+            bool configure = Environment.GetEnvironmentVariable("HDLC_NO_CONFIG") != "1";
+            string? envA = Environment.GetEnvironmentVariable("HDLC_COM_A");
+            string? envB = Environment.GetEnvironmentVariable("HDLC_COM_B");
+
+            List<string> ports = new List<string>();
+            if (envA != null && envB != null)
+            {
+                ports.Add(envA);
+                ports.Add(envB);
+            }
+            else
+            {
+                string[] present = SerialPort.GetPortNames();
+                Array.Sort(present, StringComparer.Ordinal);
+                for (int i = 0; i < present.Length; i++)
+                {
+                    if (!skip.Contains(present[i]))
+                    {
+                        ports.Add(present[i]);
+                    }
+                }
+            }
+
+            List<Board> usable = new List<Board>();
+            for (int i = 0; i < ports.Count; i++)
+            {
+                Board? board = Probe(ports[i], lineBaud, configure, out string note);
+                report.Append(note).Append("; ");
+                if (board != null && board.PassesFrames)
+                {
+                    usable.Add(board);
+                }
+            }
+
+            if (usable.Count == 2)
+            {
+                result.PortA = usable[0].Port;
+                result.PortB = usable[1].Port;
+            }
+            else
+            {
+                report.Insert(0, "need exactly two boards that pass frames (HDLCGW or RC422Dev), found " + usable.Count + ": ");
+            }
+
+            result.Report = report.ToString();
+            return result;
+        }
+
+        /// <summary>
+        /// Asks one port HELLO; for a board that passes frames, reads its line speed and sets it when it is wrong.
+        /// </summary>
+        private static Board? Probe(string portName, int lineBaud, bool configure, out string note)
+        {
+            SerialPort port = new SerialPort
+            {
+                PortName = portName,
+                BaudRate = lineBaud,
+                ReadTimeout = 50,
+                WriteTimeout = 2000,
+
+                // The ESP32-S2 restarts into its download mode on some DTR/RTS changes (see SerialHdlcLoopbackTests);
+                // set them once, the same way the tests do.
+                DtrEnable = true,
+                RtsEnable = false,
+            };
+
+            try
+            {
+                port.Open();
+            }
+            catch (Exception ex)
+            {
+                port.Dispose();
+                note = portName + " cannot be opened (" + ex.Message + ")";
+                return null;
+            }
+
+            try
+            {
+                ControlLink link = new ControlLink(port);
+                byte[]? hello = link.Request(0x01, Encoding.ASCII.GetBytes("RetroX25.Tests"), 1500);
+                if (hello == null || hello.Length < 1)
+                {
+                    note = portName + " no answer to HELLO";
+                    return null;
+                }
+
+                Board board = new Board { Port = portName };
+                string[] lines = Encoding.UTF8.GetString(hello, 1, hello.Length - 1).Split('\n');
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    string line = lines[i].TrimEnd('\r');
+                    int eq = line.IndexOf('=');
+                    if (eq <= 0)
+                    {
+                        continue;
+                    }
+
+                    string key = line.Substring(0, eq);
+                    string value = line.Substring(eq + 1);
+                    if (key == "name") board.Name = value;
+                    else if (key == "version") board.Version = value;
+                    else if (key == "maxframe") int.TryParse(value, out board.MaxFrame);
+                }
+
+                if (!board.PassesFrames)
+                {
+                    note = board + (board.Name == "XMSGGW" ? " (an XMSG node, does not pass frames; FIRMWARE SWITCH on its console starts HDLCGW)" : " (not a frame gateway)");
+                    return board;
+                }
+
+                board.Baud = ReadBaud(link);
+                string change = string.Empty;
+                if (board.Baud != lineBaud)
+                {
+                    if (!configure)
+                    {
+                        note = board + ", wrong speed and HDLC_NO_CONFIG is set";
+                        return null;
+                    }
+
+                    link.Command("BAUD " + lineBaud, 3000);
+                    int was = board.Baud;
+                    board.Baud = ReadBaud(link);
+                    change = ", set from " + was;
+                    if (board.Baud != lineBaud)
+                    {
+                        note = board + ", BAUD " + lineBaud + " did not take";
+                        return null;
+                    }
+                }
+
+                note = board + change;
+                return board;
+            }
+            finally
+            {
+                try
+                {
+                    port.Dispose();
+                }
+                catch (Exception)
+                {
+                    // The USB adapter went away during the probe; the note says what was learnt.
+                }
+            }
+        }
+
+        /// <summary>
+        /// The line speed from the BAUD command; both firmwares answer "Current baud rate: 307200". Zero when the answer
+        /// has no number.
+        /// </summary>
+        private static int ReadBaud(ControlLink link)
+        {
+            string? text = link.Command("BAUD", 3000);
+            if (text == null)
+            {
+                return 0;
+            }
+
+            int value = 0;
+            bool inNumber = false;
+            for (int i = 0; i < text.Length; i++)
+            {
+                if (char.IsAsciiDigit(text[i]))
+                {
+                    value = value * 10 + (text[i] - '0');
+                    inNumber = true;
+                }
+                else if (inNumber)
+                {
+                    break;
+                }
+            }
+
+            return value;
+        }
+
+        /// <summary>
+        /// Sends control frames on an open port and collects the answer to one request.
+        /// </summary>
+        private sealed class ControlLink
+        {
+            private readonly SerialPort _port;
+            private readonly byte[] _buffer = new byte[4096];
+            private readonly List<byte> _frame = new List<byte>();
+            private bool _escaped;
+            private byte _nextId = 1;
+
+            public ControlLink(SerialPort port)
+            {
+                _port = port;
+            }
+
+            /// <summary>
+            /// Runs one console command and returns its whole text, or null on no answer or an error answer.
+            /// </summary>
+            public string? Command(string command, int timeoutMs)
+            {
+                byte[]? reply = Request(0x02, Encoding.ASCII.GetBytes(command), timeoutMs);
+                return reply == null ? null : Encoding.UTF8.GetString(reply);
+            }
+
+            /// <summary>
+            /// Sends one request and waits for its answer: the HELLO reply payload, or the text of all reply chunks.
+            /// Null when nothing comes, the board refuses it, or the reply has the error flag.
+            /// </summary>
+            public byte[]? Request(byte type, byte[] payload, int timeoutMs)
+            {
+                byte id = _nextId++;
+                Send(type, id, payload);
+                List<byte> text = new List<byte>();
+                long end = Environment.TickCount64 + timeoutMs;
+                while (Environment.TickCount64 < end)
+                {
+                    byte[]? frame = ReadFrame(end);
+                    if (frame == null || frame[2] != id)
+                    {
+                        continue;
+                    }
+
+                    byte replyType = frame[1];
+                    byte flags = frame[3];
+                    if (replyType == 0x86)
+                    {
+                        return null;
+                    }
+
+                    if (replyType == 0x81)
+                    {
+                        return frame.AsSpan(4, frame.Length - 6).ToArray();
+                    }
+
+                    if (replyType == 0x82)
+                    {
+                        text.AddRange(frame.AsSpan(4, frame.Length - 6).ToArray());
+                        if ((flags & 0x01) != 0)
+                        {
+                            return (flags & 0x02) != 0 ? null : text.ToArray();
+                        }
+                    }
+                }
+
+                return null;
+            }
+
+            private void Send(byte type, byte id, byte[] payload)
+            {
+                byte[] body = new byte[payload.Length + 6];
+                body[0] = 0xFE;
+                body[1] = type;
+                body[2] = id;
+                body[3] = 0;
+                payload.CopyTo(body, 4);
+                ushort crc = Crc(body.AsSpan(0, body.Length - 2));
+                body[body.Length - 2] = (byte)crc;
+                body[body.Length - 1] = (byte)(crc >> 8);
+
+                List<byte> wire = new List<byte>(body.Length * 2 + 2) { 0x7E };
+                for (int i = 0; i < body.Length; i++)
+                {
+                    byte b = body[i];
+                    if (b == 0x7E || b == 0x7D || b < 0x20)
+                    {
+                        wire.Add(0x7D);
+                        wire.Add((byte)(b ^ 0x20));
+                    }
+                    else
+                    {
+                        wire.Add(b);
+                    }
+                }
+
+                wire.Add(0x7E);
+                byte[] bytes = wire.ToArray();
+                _port.Write(bytes, 0, bytes.Length);
+            }
+
+            /// <summary>
+            /// Reads until one good control frame is complete; data frames from the line are skipped.
+            /// </summary>
+            private byte[]? ReadFrame(long end)
+            {
+                while (Environment.TickCount64 < end)
+                {
+                    int count;
+                    try
+                    {
+                        count = _port.Read(_buffer, 0, 1);
+                    }
+                    catch (TimeoutException)
+                    {
+                        continue;
+                    }
+
+                    if (count == 0)
+                    {
+                        continue;
+                    }
+
+                    byte b = _buffer[0];
+                    if (b == 0x7E)
+                    {
+                        byte[] frame = _frame.ToArray();
+                        _frame.Clear();
+                        _escaped = false;
+                        if (frame.Length >= 6 && frame[0] == 0xFE && Crc(frame) == 0)
+                        {
+                            return frame;
+                        }
+
+                        continue;
+                    }
+
+                    if (b == 0x7D)
+                    {
+                        _escaped = true;
+                        continue;
+                    }
+
+                    _frame.Add(_escaped ? (byte)(b ^ 0x20) : b);
+                    _escaped = false;
+                }
+
+                return null;
+            }
+
+            /// <summary>
+            /// The CRC-16/X.25 register (reflected 0x8408, start 0xFFFF) without the final inversion.
+            /// </summary>
+            private static ushort Crc(ReadOnlySpan<byte> data)
+            {
+                ushort register = 0xFFFF;
+                for (int i = 0; i < data.Length; i++)
+                {
+                    register ^= data[i];
+                    for (int bit = 0; bit < 8; bit++)
+                    {
+                        register = (register & 1) != 0 ? (ushort)((register >> 1) ^ 0x8408) : (ushort)(register >> 1);
+                    }
+                }
+
+                return register;
+            }
+        }
+    }
+}
