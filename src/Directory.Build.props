@@ -1,7 +1,7 @@
 <Project>
   <!-- Repo-wide build settings (RetroX25). See NAMING.md "App repos". -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

@@ -435,14 +435,14 @@ Check which stamp you got: `Select-String RetroX25.Switch\obj\project.assets.jso
 
 Everything is on the PC except the routers. Three terminals, from `src`:
 
-1. `dotnet RetroX25.Switch\bin\Debug\net10.0\x25switch.dll demo\switch-cisco.ini`
-2. `dotnet RetroX25.Echo\bin\Debug\net10.0\x25echo.dll -a 23500001 -x 127.0.0.1:2203 -q`
+1. `dotnet RetroX25.Switch\bin\Debug\net11.0\x25switch.dll demo\switch-cisco.ini`
+2. `dotnet RetroX25.Echo\bin\Debug\net11.0\x25echo.dll -a 23500001 -x 127.0.0.1:2203 -q`
    (`-q` = quiet, a plain echo. **Needed for the burst test:** without it the echo service greets every
    caller, which is one packet the traffic tool did not send, so it would count one more packet back than
    it sent. For typing at it from a PAD, start it without `-q`: it then says "Welcome to the echo server.
    Type exit to leave." and ends the call when you type `exit` or press Ctrl-D. It also turns every CR you
    type into CR LF, so a router's line-mode PAD does not draw each echo over the previous line.)
-3. A burst test: `dotnet RetroX25.Traffic\bin\Debug\net10.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -n 50000 -r 0`
+3. A burst test: `dotnet RetroX25.Traffic\bin\Debug\net11.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -n 50000 -r 0`
 
 Pass: the last lines say `Delivery: 100.0%`, in a few seconds. If it hangs, you have an old RetroIO
 package (see above). Then the router test: open R1's console (section 7) and type `pad 23500001`, then
@@ -476,8 +476,8 @@ If R1's LAN address is not 192.168.1.155, change `host` in `port.2`.
 ### Start the pieces (from `src`, in two terminals)
 
 ```powershell
-dotnet RetroX25.Switch\bin\Debug\net10.0\x25switch.dll demo\switch-cisco.ini
-dotnet RetroX25.Echo\bin\Debug\net10.0\x25echo.dll -a 23500001 -x 127.0.0.1:2203
+dotnet RetroX25.Switch\bin\Debug\net11.0\x25switch.dll demo\switch-cisco.ini
+dotnet RetroX25.Echo\bin\Debug\net11.0\x25echo.dll -a 23500001 -x 127.0.0.1:2203
 ```
 
 The switch takes the ini path as its first argument (there is no `-c`). Add `-v -v` after it to log every
@@ -627,7 +627,7 @@ sequenceDiagram
 **B1. `x25pad` calls R2.** In a normal Windows terminal (`x25pad` needs a real terminal; it reads single keys):
 
 ```powershell
-dotnet RetroX25.Pad\bin\Debug\net10.0\x25pad.dll -x 127.0.0.1:2200
+dotnet RetroX25.Pad\bin\Debug\net11.0\x25pad.dll -x 127.0.0.1:2200
 ```
 
 At its prompt type:
@@ -648,7 +648,7 @@ To put traffic into R2's PAD use `x25pad` (B1), or `x25pad --telnet-port` and a 
 section is kept as the measurement that was made when the option still existed. From `src`:
 
 ```powershell
-dotnet RetroX25.Traffic\bin\Debug\net10.0\x25traffic.dll -x 127.0.0.1:2200 -d 23600002 -n 5 -r 2   # refused today: no call user data
+dotnet RetroX25.Traffic\bin\Debug\net11.0\x25traffic.dll -x 127.0.0.1:2200 -d 23600002 -n 5 -r 2   # refused today: no call user data
 ```
 
 With the call user data (measured when `-u 01000000` still existed) you saw `Connected.` and a results block.
@@ -679,7 +679,7 @@ flowchart TD
 ### 9.1 Call set-up rate (works)
 
 ```powershell
-dotnet RetroX25.Traffic\bin\Debug\net10.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -C -n 30 -r 0 -p 0
+dotnet RetroX25.Traffic\bin\Debug\net11.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -C -n 30 -r 0 -p 0
 ```
 
 `-C` opens many circuits, `-n` is how many, `-r 0` is as fast as possible, `-p 0` sends no data on them.
@@ -696,7 +696,7 @@ was only seen next to the failure), so raise `lci_count` to 2048 in the ini firs
 The test (run it with a switch file that has `lci_count = 2048` on the access ports):
 
 ```powershell
-dotnet RetroX25.Traffic\bin\Debug\net10.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -n 20000 -r 0
+dotnet RetroX25.Traffic\bin\Debug\net11.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -n 20000 -r 0
 ```
 
 Call the **echo service**, not R2. The echo service returns every packet, so "Delivery" is a true
@@ -734,7 +734,7 @@ delivered) showed the switch's memory flat at about 48 MB. Hours-long runs have 
 **One call that stays up for hours**, 10 packets a second, until you press Ctrl-C:
 
 ```powershell
-dotnet RetroX25.Traffic\bin\Debug\net10.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -n 0 -r 10
+dotnet RetroX25.Traffic\bin\Debug\net11.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -n 0 -r 10
 ```
 
 It prints a line every 2 seconds: packets sent and received. What to look for: the two counts keep growing
@@ -752,7 +752,7 @@ Diagnostic, which a caller does not take as an answer, so those calls hung and t
 
 ```powershell
 while ($true) {
-  dotnet RetroX25.Traffic\bin\Debug\net10.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -C -n 50 -r 0 -p 0 |
+  dotnet RetroX25.Traffic\bin\Debug\net11.0\x25traffic.dll -x 127.0.0.1:2200 -d 23500001 -C -n 50 -r 0 -p 0 |
     Select-String 'VCs opened'
   Start-Sleep -Seconds 5
 }

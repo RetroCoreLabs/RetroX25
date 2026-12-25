@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AssemblyName>RetroX25</AssemblyName>
     <RootNamespace>RetroX25.Desktop</RootNamespace>
@@ -29,7 +29,6 @@
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="RetroIO.Protocols.X25.Switch" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="MessageBox.Avalonia" />
   </ItemGroup>

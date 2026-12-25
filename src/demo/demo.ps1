@@ -28,7 +28,7 @@ $Root = Split-Path -Parent $PSScriptRoot
 $Demo = $PSScriptRoot
 $Logs = Join-Path $Demo 'logs'
 $PidFile = Join-Path $Demo '.pids'
-$Bin = 'bin/Debug/net10.0'
+$Bin = 'bin/Debug/net11.0'
 
 $Switch = Join-Path $Root "RetroX25.Switch/$Bin/x25switch.dll"
 $Echo = Join-Path $Root "RetroX25.Echo/$Bin/x25echo.dll"

@@ -20,7 +20,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEMO="$ROOT/demo"
 LOGS="$DEMO/logs"
 PIDS="$DEMO/.pids"
-CFG="net10.0"
+CFG="net11.0"
 BIN="bin/Debug/$CFG"
 
 SWITCH="$ROOT/RetroX25.Switch/$BIN/x25switch.dll"
