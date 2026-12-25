@@ -5,7 +5,18 @@ then the entry moves to "Fixed" with the commit.
 
 ## Open
 
-Nothing open.
+### B2 - The burst tests now and then measure a window that does not answer for more than 2 seconds (2026-12-25)
+
+**Tests.** `BurstTests.CallStorm_IntoTheTad_IsCountedExactly_AndLeavesNoCircuit` and
+`BurstTests.SeveralTools_AtOnce_AreAddedUpExactly`. Both fail on `longestRun`, the longest time a job posted to the
+window's thread waited; the limit is 2000 ms. All counts were right.
+
+**Seen.** 2026-12-25, SDK 11.0.101, target net10.0. In the full run: 2448 ms and 2069 ms. The burst tests alone, three
+times: 3418 ms (call storm only), then two runs with all 5 passed.
+
+**Not known.** What holds the window's thread. The PC was busy with other builds (77 to 100 % at the start of each of
+the three separate runs), but the two runs that passed started at 93 and 100 %, so load alone does not explain it.
+Whether it also happens with SDK 10 was not measured.
 
 ## Fixed
 
