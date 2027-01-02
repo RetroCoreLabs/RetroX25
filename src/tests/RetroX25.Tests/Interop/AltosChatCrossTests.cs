@@ -18,7 +18,7 @@ using RetroIO.Protocols.X25.Runtime;
 namespace RetroX25.Tests
 {
     /// <summary>
-    /// Step 7 of docs/altos-chat-port-plan.md: the Altos CHAT 3.1 in C# (RetroIO's ChatProtocolService) and in C
+    /// The Altos CHAT 3.1 in C# (RetroIO's ChatProtocolService) and in C
     /// (x25emu's tools/x25chat), each called from both PADs - x25emu's x25pad and RetroIO's PadClient - through one
     /// x25emu switch (tools/x25switch) in WSL.
     /// </summary>

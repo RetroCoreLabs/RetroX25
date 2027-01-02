@@ -183,8 +183,8 @@ namespace RetroX25.Desktop.Tests
 
             // Our storm is StormCalls separate x25traffic.exe processes with one call each. A single "-C" run would put all its calls on
             // ONE TCP connection (RetroIO's client does that), and x25emu's access port answers only the first call on a connection
-            // (RFC 1613 section 5 asks for one connection per call; measured 2026-11-12: 1 of 8 answered, see docs/crossenv-testing.md and
-            // PLAN.md). Going through our app does not help: the app does not forward a call from one interface to another.
+            // (RFC 1613 section 5 asks for one connection per call; measured 2026-11-12: 1 of 8 answered, see docs/crossenv-testing.md).
+            // Going through our app does not help: the app does not forward a call from one interface to another.
             string ours = "-x " + X25emuEnvironment.WslHost + ":" + X25emuEnvironment.AccessA + " -d 23430001 ";
             string x25emuTool = X25emuEnvironment.ToolPath("x25traffic");
             List<WindowsTool> windows = new List<WindowsTool>();

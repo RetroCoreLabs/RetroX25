@@ -785,7 +785,7 @@ With the bench as described above (idle sleep 1 ms, serial windows 7):
 | `-C -n 16 -r 2 -p 3` (16 calls, 3 packets each) | 16 of 16 connected, 16 of 16 cleared |
 | `-n 12000 -r 20` (10 minutes, measured with idle sleep 30 ms) | 12 000 of 12 000 back, none lost, doubled or out of order, 606.8 s |
 | `-n 24000 -r 40` (10 minutes) | 24 000 of 24 000 back, none lost, doubled or out of order, 614.8 s |
-| `-n 20000 -r 0` (full speed, long) | 20 000 of 20 000 back, none lost. Sent in about 205 s, but the last echo came back about 8 minutes after the start: under full load both ways the way back runs at about 24 to 42 packets a second against about 117 out. Open, `PLAN.md` A1a |
+| `-n 20000 -r 0` (full speed, long) | 20 000 of 20 000 back, none lost. Sent in about 205 s, but the last echo came back about 8 minutes after the start: under full load both ways the way back runs at about 24 to 42 packets a second against about 117 out. Not known: whether real Cisco hardware does better |
 | `-n 6000 -r 0`, echo sends nothing back (`_OneWayFullSpeed`) | 6000 of 6000 reach our switch, about 119 packets (122 kbit/s) a second |
 
 **Where the full-speed limit is (2026-11-15).** Read from our trunk capture and R1's serial debug in the same 2 seconds

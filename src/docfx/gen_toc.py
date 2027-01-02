@@ -40,16 +40,15 @@ def tracked_readmes():
     return sorted(line for line in out.splitlines() if line)
 
 
-# Guides: every tracked src/docs/*.md is on the site except plans (outstanding work, not a
-# description of what exists). docs/README.md is the folder's landing page.
-GUIDE_SKIP = ("docs/altos-chat-port-plan.md",)
+# Guides: every tracked src/docs/*.md is on the site. Plans and fault lists are not kept in this
+# repository. docs/README.md is the folder's landing page.
 
 
 def tracked_guides():
     """Lists the tracked guides in src/docs that become articles, in a stable order."""
     out = subprocess.run(["git", "ls-files", "--", "docs/*.md"],
                          cwd=SRC, check=True, capture_output=True, text=True).stdout
-    return sorted(l for l in out.splitlines() if l and "/" not in l[5:] and l not in GUIDE_SKIP)
+    return sorted(l for l in out.splitlines() if l and "/" not in l[5:])
 
 
 def build():

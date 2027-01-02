@@ -25,7 +25,7 @@ using RetroX25.Desktop.Views;
 namespace RetroX25.Desktop.Tests
 {
     /// <summary>
-    /// Two Desktop PAD windows talk through the built-in Altos chat (docs/altos-chat-port-plan.md steps 3 and 4). The
+    /// Two Desktop PAD windows talk through the built-in Altos chat (docs/altos-chat.md). The
     /// chat sets the PAD with X.29: echo, forward on CR, LF after CR in the echo, editing with DEL, CAN and DC2. The
     /// window's Delete key must send DEL (the chat's character delete), and the PAD edits the line before the chat
     /// sees it. The chat monitor window's view-model shows both users.

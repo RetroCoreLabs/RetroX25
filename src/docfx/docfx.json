@@ -32,7 +32,6 @@
       },
       {
         "files": [ "docs/*.md", "docs/atlas/README.md" ],
-        "exclude": [ "docs/altos-chat-port-plan.md" ],
         "src": "..",
         "dest": "guides"
       }

@@ -293,8 +293,8 @@ than the window allows. Cisco's default window is 2, and the call packet shows i
 
 This is the same layout as the GNS3 bench on 2026-11-15, written for two real routers, so that the tests in
 `RetroX25.Desktop.Tests` (class `X25emuPadToOurTadViaCiscoTests`) and `RetroX25.Tests` (class
-`CiscoR1SwitchNegotiationTests`) run against hardware unchanged. The one question GNS3 could not answer (`PLAN.md`
-A1a) is whether a real Cisco carries full speed in both directions at once; the emulated R1 used a whole laptop core and
+`CiscoR1SwitchNegotiationTests`) run against hardware unchanged. The one question GNS3 could not answer is
+whether a real Cisco carries full speed in both directions at once; the emulated R1 used a whole laptop core and
 let the way back run 3 to 5 times slower than the way out.
 
 **Nothing in this section has been run on a 25xx.** The configs are the GNS3 ones (**Tested** on 12.4) with the 25xx
