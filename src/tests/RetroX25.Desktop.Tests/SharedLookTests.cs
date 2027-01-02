@@ -45,7 +45,8 @@ namespace RetroX25.Desktop.Tests
             Color light = ((ISolidColorBrush)text.Foreground!).Color;
             ThemeManager.Instance.SetMode(ThemeMode.Dark, false);
             Color dark = ((ISolidColorBrush)text.Foreground!).Color;
-            Color wanted = ((ISolidColorBrush)window.FindResource(ThemeColour.Fault)!).Color;
+            window.TryFindResource(ThemeColour.Fault, window.ActualThemeVariant, out object? found);
+            Color wanted = ((ISolidColorBrush)found!).Color;
 
             Assert.That(dark, Is.EqualTo(wanted));
             Assert.That(dark, Is.Not.EqualTo(light), "the colour must change with the theme");
