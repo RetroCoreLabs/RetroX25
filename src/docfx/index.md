@@ -25,10 +25,10 @@ nothing from the internet, and it opens full-screen.
 ## Where to look
 
  - **`x25switch`** (`RetroX25.Switch`): the packet switch. Everything else talks to one.
- - **`RetroX25.exe`** (`RetroX25.Desktop`): desktop app - PAD client, packet view, routing,
-   configuration.
- - **`x25monitor`** (`RetroX25.Monitor.Desktop`): desktop network monitor - map, packet
-   analyser, link status.
+ - **`RetroX25.Desktop.exe`** (`RetroX25.Desktop`): RetroX25, the desktop app - PAD client,
+   packet view, routing, configuration.
+ - **`RetroX25.Monitor.Desktop.exe`** (`RetroX25.Monitor.Desktop`): RetroX25 Monitor, the desktop
+   network monitor - map, packet analyser, link status.
  - **`x25pad`**, **`x25echo`**, **`x25trace`**, **`x25traffic`** (`RetroX25.Pad`, `.Echo`,
    `.Trace`, `.Traffic`): place calls, answer them, trace the wire, generate load.
  - **`x25nmc`** (`RetroX25.Nmc`): network management console, in-band over X.25.

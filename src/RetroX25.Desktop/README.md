@@ -1,4 +1,4 @@
-# RetroX25.exe — the desktop application
+# RetroX25 — the desktop application
 
 <!-- A still screenshot of RetroX25.Desktop doing its job. PNG, under 10 MB. Uncomment when
      the capture exists; keep the alt text, it is all a screen reader gets.
@@ -9,6 +9,8 @@
 
 An Avalonia desktop application that puts the whole X.25 stack behind a window: a PAD client you can type in, a
 live packet view, the routing table, full configuration, and a window that lists the sessions of the built-in TAD service.
+
+The program file is `RetroX25.Desktop.exe`.
 
 ## Why you need it
 
@@ -85,7 +87,7 @@ The app starts on built-in defaults (a serial port that is switched off, and the
 on a file, name it on the command line:
 
 ```
-RetroX25.exe docs\config-samples\x25config-xot-to-switch.json
+RetroX25.Desktop.exe docs\config-samples\x25config-xot-to-switch.json
 ```
 
 A file that is missing or not a configuration stops the app with a message naming the file. It does not fall back
@@ -100,7 +102,7 @@ next start is on the defaults, or on the file named on the command line.
 
 ```mermaid
 flowchart TB
-    subgraph UI["RetroX25.exe windows"]
+    subgraph UI["RetroX25 windows"]
         PADW["PAD Client"]
         PKTW["Packets"]
         ROUTEW["Routes"]
@@ -166,7 +168,7 @@ says `CALL 200`. The sample configuration files and the Cisco guide use `2343020
 
 ## Related
 
-- `x25monitor` ([README](../RetroX25.Monitor.Desktop/README.md)) watches **other** switches over their monitor
+- RetroX25 Monitor ([README](../RetroX25.Monitor.Desktop/README.md)) watches **other** switches over their monitor
   ports; this application shows its **own** stack. Different jobs.
 - The runtime and the history bus are
   `RetroIO.Protocols.X25.Runtime` (`RetroIO/src/RetroIO.Protocols.X25.Runtime/README.md`) and
@@ -179,7 +181,7 @@ The Desktop app can run an X.25 switch inside itself, so it needs no other progr
 It is a setting in the configuration file, not a separate program:
 
 ```
-RetroX25.exe docs\config-samples\x25config-embedded-switch.json
+RetroX25.Desktop.exe docs\config-samples\x25config-embedded-switch.json
 ```
 
 The file has an `EmbeddedSwitch` section (`Enabled`, and `ConfigFile`, the switch `.ini` file; a relative

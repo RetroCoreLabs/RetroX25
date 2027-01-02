@@ -65,7 +65,7 @@ flowchart LR
     S3 -- access port DCE --> D1[x25echo<br/>DTE]
     S3 -- access port DCE --> D2[x25traffic<br/>DTE]
     S2 -- access port DCE --> D3[desktop app TAD<br/>DTE]
-    M[x25monitor] -.-> S1
+    M[RetroX25 Monitor] -.-> S1
     M -.-> S2
     M -.-> S3
     N[x25nmc] -.-> S1
@@ -80,7 +80,7 @@ four-switch mesh configuration has **not** been built or tested yet, so this pag
 
 The programs that watch the network are not in the drawing but are part of running one:
 
-- `x25monitor` connects to the monitor port of each switch and shows a map, the live packets decoded, the state of
+- RetroX25 Monitor connects to the monitor port of each switch and shows a map, the live packets decoded, the state of
   each trunk and the logs.
 - `x25nmc` reaches a switch by placing an X.25 call to the switch's management address, the way a real network
   management centre did.

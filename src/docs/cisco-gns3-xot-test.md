@@ -105,13 +105,13 @@ sequenceDiagram
 
 ### Picture 4: only the Desktop app (no separate switch)
 
-`RetroX25.exe` can carry the switch inside itself, so one program on the PC is enough. R1 calls it the same way as
+`RetroX25.Desktop.exe` can carry the switch inside itself, so one program on the PC is enough. R1 calls it the same way as
 in picture 2, and its PAD window calls R1 the same way as in picture 3. Section 12 has the details.
 
 ```mermaid
 flowchart LR
     subgraph PC["Windows PC 192.168.1.180"]
-        subgraph APP["RetroX25.exe (one program)"]
+        subgraph APP["RetroX25.Desktop.exe (one program)"]
             PADW["PAD window"]
             SWI["built-in switch<br/>listens on port 1998"]
             TAD["built-in TAD service<br/>address 23430200"]
@@ -860,7 +860,7 @@ is on the way at a time. That is why tests 1 to 4 work.
 
 ## 10. The built-in TAD server (more fun than the echo service)
 
-The `RetroX25.exe` (Desktop) program runs a full RetroX25 runtime. That runtime has an XOT
+The `RetroX25.Desktop.exe` (Desktop) program runs a full RetroX25 runtime. That runtime has an XOT
 server (it listens for XOT calls itself, like a Cisco router would) and a built-in **TAD** service on a "LocalTAD"
 route. TAD answers a PAD call with a banner, takes commands (`HELP`, `STATUS`, `QUIT`) and
 echoes other text (checked from R1, see below). It speaks
@@ -870,7 +870,7 @@ X.29, the same protocol the Cisco PAD uses, so a Cisco router can call it direct
 
 ```mermaid
 flowchart LR
-    R1["R1<br/>pad 23430200"] -- "XOT, TCP 1998" --> RT["RetroX25.exe runtime<br/>XOT server on 1998"]
+    R1["R1<br/>pad 23430200"] -- "XOT, TCP 1998" --> RT["RetroX25.Desktop.exe runtime<br/>XOT server on 1998"]
     RT --> RTE["Route LocalTAD"] --> TAD["Built-in TAD service"]
 ```
 
@@ -1040,7 +1040,7 @@ Use `clear logging` first to start from an empty buffer.
 
 ## 12. The Desktop app alone (built-in switch), checked 2026-11-12
 
-The Desktop app (`RetroX25.exe`) can run the switch inside itself, so no `x25switch` and no `x25echo` is needed.
+The Desktop app (`RetroX25.Desktop.exe`) can run the switch inside itself, so no `x25switch` and no `x25echo` is needed.
 Start it with `docs\config-samples\x25config-embedded-switch.json` (it names `demo\switch-desktop.ini`, which has
 the same ports as `switch-cisco.ini` plus a dial-out port to the app's own XOT listener on 1999 for calls to the TAD).
 

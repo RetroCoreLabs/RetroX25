@@ -1,6 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>RetroX25</AssemblyName>
+    <!-- The file is RetroX25.Desktop(.exe): the bare product name is kept for a command-line program
+         (on Windows a program named retrox25 and one named RetroX25 are the same file name). Everything a person
+         sees still says RetroX25: Product and AssemblyTitle are the texts Windows shows for the exe
+         (Task Manager, the taskbar's menu, the file's Details page). -->
+    <AssemblyName>RetroX25.Desktop</AssemblyName>
+    <Product>RetroX25</Product>
+    <AssemblyTitle>RetroX25</AssemblyTitle>
     <RootNamespace>RetroX25.Desktop</RootNamespace>
     <OutputType>WinExe</OutputType>
     <Nullable>enable</Nullable>

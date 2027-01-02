@@ -39,8 +39,9 @@ namespace RetroX25.Monitor.Desktop.Theming
     public static class ThemeManager
     {
         // Absolute avares URIs of the two palette dictionaries. Keep these in step with the files on disk.
-        private const string X25Uri = "avares://x25monitor/Styles/Palettes/X25Palette.axaml";
-        private const string RetroFsUri = "avares://x25monitor/Styles/Palettes/RetroFsPalette.axaml";
+        // The first part of the address is the program's assembly name (AssemblyName in the project file).
+        private const string X25Uri = "avares://RetroX25.Monitor.Desktop/Styles/Palettes/X25Palette.axaml";
+        private const string RetroFsUri = "avares://RetroX25.Monitor.Desktop/Styles/Palettes/RetroFsPalette.axaml";
 
         // The palette dictionary currently installed in Application.Resources, so we can remove it on swap.
         private static ResourceDictionary? _current;

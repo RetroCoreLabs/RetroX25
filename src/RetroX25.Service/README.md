@@ -1,7 +1,7 @@
 # x25service
 
 The X.25 protocol runtime as a console program, with no window. It reads the same JSON configuration as the
-desktop app (`RetroX25.exe`), dials the switch named in its XOT interfaces, and runs the services the file
+desktop app (`RetroX25.Desktop.exe`), dials the switch named in its XOT interfaces, and runs the services the file
 switches on. Today that is the Altos CHAT conference (a port of the 1987 CHAT 3.1, see
 [altos-chat.md](../docs/altos-chat.md)).
 

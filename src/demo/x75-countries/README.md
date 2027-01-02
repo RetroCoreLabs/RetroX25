@@ -45,7 +45,7 @@ yourself, `-SkipTests` to leave the tests out). It refuses while the network run
 cannot be replaced. `./x75.ps1 start` refuses programs published before the newest source, so an old build is
 never mistaken for a fix that does not work.
 
-The script runs `x25switch.exe`, `x25echo.exe`, `x25service.exe`, `x25host.exe`, `x25pad.exe` and `x25monitor.exe` from
+The script runs `x25switch.exe`, `x25echo.exe`, `x25service.exe`, `x25host.exe`, `x25pad.exe` and `RetroX25.Monitor.Desktop.exe` from
 `src/publish/win-x64`. Another folder: `-BinDir <folder>`.
 
 ## Start, stop, status
@@ -249,7 +249,7 @@ your channel when you are alone on it.
 
 ## The desktop app as a PAD user
 
-The desktop app (`RetroX25.exe`, the Avalonia program) can join the network as one more PAD user on Norway's
+The desktop app (`RetroX25.Desktop.exe`, the Avalonia program) can join the network as one more PAD user on Norway's
 PAD line, the same line `x25pad` uses. `desktop-norway.json` in this folder is its configuration: one XOT
 entry that dials Norway's port 0 (TCP 25001) for each call, and one route that sends every call there.
 
@@ -257,7 +257,7 @@ entry that dials Norway's port 0 (TCP 25001) for each call, and one route that s
 2. Start the app on the file, from this folder:
 
    ```powershell
-   ..\..\publish\win-x64\RetroX25.exe desktop-norway.json
+   ..\..\publish\win-x64\RetroX25.Desktop.exe desktop-norway.json
    ```
 
    Or start it as usual, then **Tools → Configuration → Load...**, pick `desktop-norway.json`, **Apply**.
@@ -308,13 +308,13 @@ Then the PAD window as in steps 3 to 5 above.
 
 ### Watching the network in the monitor app
 
-`x25monitor` (or `./x75.ps1 monitor`) shows the switches themselves, not the desktop app: add an endpoint
+RetroX25 Monitor (`./x75.ps1 monitor` starts it) shows the switches themselves, not the desktop app: add an endpoint
 `127.0.0.1` port **4201** (Norway), **4202** (England) or **4203** (Germany) and **Connect**. Each switch names its
 neighbours, so one connection draws all three on the map. The **Packet Analyzer** then shows the call from the
 desktop app crossing Norway, the X.75 links and Germany; **Link Status** shows each port's counters, including the
 desktop app's connection on Norway's PAD line.
 
-So a full GUI session is: `./x75.ps1 start`, the desktop app on `desktop-norway.json` for typing, `x25monitor` on
+So a full GUI session is: `./x75.ps1 start`, the desktop app on `desktop-norway.json` for typing, RetroX25 Monitor on
 4201 for watching, and an `./x75.ps1 pad 2` window as the other chat user.
 
 The app sends `24227001` as its own address (`X25.LocalMachineId` in the file), but Norway's PAD line replaces
@@ -356,7 +356,7 @@ console, that is the usage per test user.
 | How | What |
 |---|---|
 | `./x75.ps1 logs norway` | Follow one program's log (norway, england, germany, altos-chat, echo-norway, ...) |
-| `./x75.ps1 monitor` | The monitor window (`x25monitor`); connect it to 127.0.0.1 port 4201, 4202 or 4203. Each switch names its neighbours, so the map shows all three |
+| `./x75.ps1 monitor` | The monitor window (RetroX25 Monitor, `RetroX25.Monitor.Desktop.exe`); connect it to 127.0.0.1 port 4201, 4202 or 4203. Each switch names its neighbours, so the map shows all three |
 | `x25switch <ini> -v -v` | Every packet in hex in the log. To use it, start that one switch by hand instead of with the script |
 
 ## Ports

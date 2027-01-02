@@ -33,7 +33,7 @@ It is **off by default**. When it is on, it listens on `127.0.0.1` (only this co
 To start with the port already on, start the app on a configuration file that has it switched on:
 
 ```
-RetroX25.exe docs\config-samples\x25config-telnet-pad.json
+RetroX25.Desktop.exe docs\config-samples\x25config-telnet-pad.json
 ```
 
 ## The settings

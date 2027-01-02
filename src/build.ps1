@@ -122,7 +122,7 @@ $projects = Get-ExecutableProjects
 if (-not $projects) { throw "no executable projects found under $root" }
 
 Write-Head "$(Split-Path -Leaf (Split-Path -Parent $root)) - $($projects.Count) executable(s), $Configuration, $Runtime"
-$projects | ForEach-Object { Write-Host ("  {0,-18} {1}" -f $_.Name, $_.Path.Substring($root.Length + 1)) }
+$projects | ForEach-Object { Write-Host ("  {0,-26} {1}" -f $_.Name, $_.Path.Substring($root.Length + 1)) }
 
 if ($Clean -and (Test-Path $Output)) {
     Write-Host "cleaning $Output"
@@ -181,7 +181,7 @@ if (-not $exes) { $exes = Get-ChildItem $Output -File | Where-Object { -not $_.E
 
 $exes | ForEach-Object {
     $v = if ($_.Extension -eq '.exe') { $_.VersionInfo.ProductVersion } else { '' }
-    Write-Host ("  {0,-22} {1,8:N1} MB  {2}" -f $_.Name, ($_.Length / 1MB), $v)
+    Write-Host ("  {0,-30} {1,8:N1} MB  {2}" -f $_.Name, ($_.Length / 1MB), $v)
 }
 
 # Loose DLLs beside the exes mean the single-file switches did not do their job. Say so loudly

@@ -287,6 +287,6 @@ switch ($Command) {
         Get-Content (Join-Path $Logs "$name.log") -Wait -Tail 40
     }
     'monitor' {
-        & (Program 'x25monitor')
+        & (Program 'RetroX25.Monitor.Desktop')
     }
 }

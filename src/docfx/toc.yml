@@ -3,13 +3,13 @@
   href: index.md
 - name: Applications
   items:
-  - name: "RetroX25.exe — the desktop application"
+  - name: "RetroX25 — the desktop application"
     href: ../RetroX25.Desktop/README.md
   - name: "x25echo — the echo service"
     href: ../RetroX25.Echo/README.md
   - name: "x25host — fake machines on the network"
     href: ../RetroX25.Host/README.md
-  - name: "x25monitor — the network monitor"
+  - name: "RetroX25 Monitor — the network monitor"
     href: ../RetroX25.Monitor.Desktop/README.md
   - name: "x25nmc — the network management console"
     href: ../RetroX25.Nmc/README.md

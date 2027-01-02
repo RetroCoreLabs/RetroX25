@@ -33,7 +33,7 @@ $Bin = 'bin/Debug/net11.0'
 $Switch = Join-Path $Root "RetroX25.Switch/$Bin/x25switch.dll"
 $Echo = Join-Path $Root "RetroX25.Echo/$Bin/x25echo.dll"
 $Pad = Join-Path $Root "RetroX25.Pad/$Bin/x25pad.dll"
-$Gui = Join-Path $Root "RetroX25.Monitor.Desktop/$Bin/x25monitor.dll"
+$Gui = Join-Path $Root "RetroX25.Monitor.Desktop/$Bin/RetroX25.Monitor.Desktop.dll"
 
 function Invoke-Build {
     Write-Host 'Building...'

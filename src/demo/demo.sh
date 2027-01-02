@@ -26,7 +26,7 @@ BIN="bin/Debug/$CFG"
 SWITCH="$ROOT/RetroX25.Switch/$BIN/x25switch.dll"
 ECHO="$ROOT/RetroX25.Echo/$BIN/x25echo.dll"
 PAD="$ROOT/RetroX25.Pad/$BIN/x25pad.dll"
-GUI="$ROOT/RetroX25.Monitor.Desktop/$BIN/x25monitor.dll"
+GUI="$ROOT/RetroX25.Monitor.Desktop/$BIN/RetroX25.Monitor.Desktop.dll"
 
 build() {
     echo "Building..."

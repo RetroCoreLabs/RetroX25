@@ -1,7 +1,12 @@
 name: release
-# Push a tag like v1.2.3 and this builds, tests and publishes both applications as single
-# self-contained executables, writes 1.2.3 into every one of them, and attaches the zip to a
+# Push a tag like v1.2.3 and this builds, tests and publishes every program as a single
+# self-contained executable, writes 1.2.3 into every one of them, and attaches the zip to a
 # GitHub release. A tag with a hyphen (v1.2.3-rc.1) makes a pre-release.
+#
+# The zip holds the console tools under their short names (x25switch.exe, x25pad.exe, ...) and
+# the two window programs as RetroX25.Desktop.exe (shown as "RetroX25") and
+# RetroX25.Monitor.Desktop.exe (shown as "RetroX25 Monitor"). The file names come from each
+# project's AssemblyName; build.ps1 reads them there.
 on:
   push:
     tags: [ 'v*' ]
@@ -57,6 +62,24 @@ jobs:
             $pv = $e.VersionInfo.ProductVersion
             "{0}: product version {1}, file version {2}" -f $e.Name, $pv, $e.VersionInfo.FileVersion
             if (-not $pv.StartsWith($env:VERSION)) { throw "$($e.Name) reports '$pv', expected $env:VERSION" }
+          }
+
+      # The two window programs must be in the zip under the names the documentation gives, and
+      # each must say its product name in the file details (what Task Manager and Explorer show).
+      - name: Check the window programs' names
+        shell: pwsh
+        run: |
+          $expected = [ordered]@{
+            'RetroX25.Desktop.exe'         = 'RetroX25'
+            'RetroX25.Monitor.Desktop.exe' = 'RetroX25 Monitor'
+          }
+          foreach ($name in $expected.Keys) {
+            $file = Join-Path 'src/publish/win-x64' $name
+            if (-not (Test-Path $file)) { throw "$name was not published" }
+            $info = (Get-Item $file).VersionInfo
+            "{0}: product name '{1}', file description '{2}'" -f $name, $info.ProductName, $info.FileDescription
+            if ($info.ProductName -ne $expected[$name]) { throw "$name reports product name '$($info.ProductName)', expected '$($expected[$name])'" }
+            if ($info.FileDescription -ne $expected[$name]) { throw "$name reports file description '$($info.FileDescription)', expected '$($expected[$name])'" }
           }
 
       - name: Zip

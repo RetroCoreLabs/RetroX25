@@ -1,12 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <AssemblyName>x25monitor</AssemblyName>
+    <!-- The file is RetroX25.Monitor.Desktop(.exe), by the rule for window programs: the project's
+         name. What a person sees says "RetroX25 Monitor": Product and AssemblyTitle are the texts
+         Windows shows for the exe (Task Manager, the taskbar's menu, the file's Details page). -->
+    <AssemblyName>RetroX25.Monitor.Desktop</AssemblyName>
+    <Product>RetroX25 Monitor</Product>
+    <AssemblyTitle>RetroX25 Monitor</AssemblyTitle>
     <RootNamespace>RetroX25.Monitor.Desktop</RootNamespace>
     <OutputType>WinExe</OutputType>
     <Nullable>enable</Nullable>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- The monitor has no icon of its own: the exe carries the RetroX25 icon, read from the desktop
+         app's folder (one file in the repository, not a copy). -->
+    <ApplicationIcon>..\RetroX25.Desktop\Assets\icon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

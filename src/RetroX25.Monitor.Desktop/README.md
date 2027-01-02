@@ -1,4 +1,4 @@
-# x25monitor — the network monitor
+# RetroX25 Monitor — the network monitor
 
 <!-- A still screenshot of RetroX25.Monitor.Desktop doing its job. PNG, under 10 MB. Uncomment when
      the capture exists; keep the alt text, it is all a screen reader gets.
@@ -9,6 +9,8 @@
 
 An Avalonia desktop monitor for a **whole X.25 network**. It connects to switches' monitor ports and shows a
 network map, a live packet analyser with hex highlighting, per-port link status, and the switches' logs.
+
+The program file is `RetroX25.Monitor.Desktop.exe`.
 
 ## Why you need it
 
@@ -72,7 +74,7 @@ flowchart LR
     SW["x25switch"]
     DEC["Decode, reusing the<br/>stack's own parser"]
     FILT{"MonitorFilter<br/>applied SERVER-side"}
-    MON["x25monitor"]
+    MON["RetroX25 Monitor"]
     UI["Packet analyser,<br/>link status, map"]
 
     WIRE --> SW --> DEC --> FILT
@@ -94,7 +96,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    M["x25monitor"]
+    M["RetroX25 Monitor"]
     A["Switch A<br/>monitor 4001"]
     B["Switch B<br/>monitor 4002"]
     C["Switch C<br/>monitor 4003"]

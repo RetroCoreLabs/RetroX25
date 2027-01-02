@@ -10,8 +10,8 @@ tools and a service host — built on the `RetroIO.Protocols.X25.*` packages.
 [Applications](#the-ten-applications) · [Prerequisites](#prerequisites) · [The demo network](#the-demo-network) · [About X.25](#about-x25) · [API reference](https://retrocorelabs.github.io/RetroX25/)
 
 <!-- A 5-15 second recording: the switch running, a call placed from x25pad, the packets
-     appearing in x25monitor. Under 10 MB. Uncomment when the capture exists.
-![The x25switch console, a call placed from x25pad, and the packets appearing live in x25monitor.](src/docs/images/readme/demo.gif)
+     appearing in RetroX25 Monitor. Under 10 MB. Uncomment when the capture exists.
+![The x25switch console, a call placed from x25pad, and the packets appearing live in RetroX25 Monitor.](src/docs/images/readme/demo.gif)
 -->
 ## How this code was written
 
@@ -38,8 +38,8 @@ them is a failing test rather than an argument.
 | Application | What it is | README |
 |---|---|---|
 | `x25switch` | The packet switch. Everything else talks to one | [README](src/RetroX25.Switch/README.md) |
-| `RetroX25.exe` | Desktop app: PAD client, packet view, routing, configuration | [README](src/RetroX25.Desktop/README.md) |
-| `x25monitor` | Desktop network monitor: map, packet analyser, link status | [README](src/RetroX25.Monitor.Desktop/README.md) |
+| `RetroX25.Desktop.exe` | RetroX25, the desktop app: PAD client, packet view, routing, configuration | [README](src/RetroX25.Desktop/README.md) |
+| `RetroX25.Monitor.Desktop.exe` | RetroX25 Monitor, the desktop network monitor: map, packet analyser, link status | [README](src/RetroX25.Monitor.Desktop/README.md) |
 | `x25pad` | Interactive terminal client — places calls | [README](src/RetroX25.Pad/README.md) |
 | `x25echo` | Answers calls and echoes data back | [README](src/RetroX25.Echo/README.md) |
 | `x25host` | Fake machines of the time (VMS, TOPS-20, SINTRAN, BBSes) described by host folders | [README](src/RetroX25.Host/README.md) |
@@ -87,10 +87,10 @@ unchanged.
 ```mermaid
 flowchart LR
     subgraph PC["Windows PC: RetroX25"]
-        PAD["x25pad or RetroX25.exe"]
+        PAD["x25pad or the desktop app"]
         SW["x25switch"]
         ECHO["x25echo"]
-        TAD["TAD server<br/>(in RetroX25.exe)"]
+        TAD["TAD server<br/>(in the desktop app)"]
         PAD --> SW
         ECHO --> SW
         TAD --> SW
@@ -128,7 +128,7 @@ and a troubleshooting list. The Desktop-only variant uses the sample configurati
 | P3 | **RetroIO built and packed to the local feed** (`../localfeed`, beside the repositories) | Restore | `dir ..\localfeed` shows `0.1.0-local.*` |
 | P4 | `.\src\build.ps1` run | Testing the published exes | `dir src\publish\win-x64\*.exe` lists ten |
 | P5 | TCP ports 2200-2203, 2210, 9101-9103, 4001-4003 free, and not reserved by Windows | The demo network | `netstat -ano \| findstr "2200 2201 9101 4001"`; reserved ranges: see [the demo README](src/demo/README.md) |
-| P6 | A Windows desktop session | `RetroX25.exe`, `x25monitor` | Two of the ten are Avalonia apps |
+| P6 | A Windows desktop session | `RetroX25.Desktop.exe`, `RetroX25.Monitor.Desktop.exe` | Two of the ten are Avalonia apps |
 | P7 | A terminal | The console tools | Any modern terminal |
 | P8 | WSL with `x25emu` built | Cross-environment tests only | `wsl -e bash -c 'ls <x25emu folder>/tools/x25switch'` |
 | P9 | Inbound TCP 2210 allowed | Cross-environment tests only | The WSL side dials **in** |
@@ -158,8 +158,8 @@ routing works.
 ```mermaid
 flowchart TB
     subgraph GUI["Avalonia desktop"]
-        RX["RetroX25.exe"]
-        MON["x25monitor"]
+        RX["RetroX25"]
+        MON["RetroX25 Monitor"]
     end
 
     subgraph CLI["Console tools"]
@@ -272,7 +272,7 @@ can stay up for testing by hand.
 
 ```mermaid
 flowchart LR
-    PAD["x25pad / RetroX25.exe<br/>PAD users, NUI required"]
+    PAD["x25pad / the desktop app<br/>PAD users, NUI required"]
     NO["Norway 2422<br/>PAD line 25001<br/>mgmt 9201"]
     EN["England 2342<br/>mgmt 9202"]
     DE["Germany 2624<br/>mgmt 9203"]
@@ -309,7 +309,7 @@ cd src\demo\x75-countries
 - Calls abroad take the international prefix `0` (X.121): `026245890040004` is the chat in Germany.
 - Every call from Norway must carry a NUI, the account that pays: four test users, `uit-1` to `uit-4`.
   Norway's console shows each account's calls (`show x25 account`, `show x25 invoice uit-1`).
-- The desktop app can be one of the PAD users too: `RetroX25.exe desktop-norway.json`, then `ID<nui>` and the
+- The desktop app can be one of the PAD users too: `RetroX25.Desktop.exe desktop-norway.json`, then `ID<nui>` and the
   address in its PAD window.
 - `x25service` is the X.25 runtime as a console program, with no window; here it carries the Altos chat.
 

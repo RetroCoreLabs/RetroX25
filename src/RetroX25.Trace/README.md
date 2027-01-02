@@ -119,7 +119,7 @@ flowchart TB
 
 ## Related
 
-- `x25monitor` ([README](../RetroX25.Monitor.Desktop/README.md)) is the graphical equivalent, and it works
+- RetroX25 Monitor ([README](../RetroX25.Monitor.Desktop/README.md)) is the graphical equivalent, and it works
   differently in a way that matters: it connects to a switch's **monitor port** and receives frames the switch
   decoded, so it can watch a switch without being in the data path. `x25trace` must be in the path.
 - The decode itself reuses the same parser as the stack, in

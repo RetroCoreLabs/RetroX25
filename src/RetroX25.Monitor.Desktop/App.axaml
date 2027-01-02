@@ -10,7 +10,7 @@
     <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
     <!-- NodifyM node-editor control styles (must precede AppStyles so our DynamicResource colours win). -->
     <StyleInclude Source="avares://NodifyM.Avalonia/Styles/ControlStyles.axaml" />
-    <StyleInclude Source="avares://x25monitor/Styles/AppStyles.axaml" />
+    <StyleInclude Source="avares://RetroX25.Monitor.Desktop/Styles/AppStyles.axaml" />
   </Application.Styles>
 
 </Application>
