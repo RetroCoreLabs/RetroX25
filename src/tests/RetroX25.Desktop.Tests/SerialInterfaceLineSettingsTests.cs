@@ -7,7 +7,7 @@
 
 using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
-using RetroIO.Link.Lines;
+using RetroIO.Protocols.Link.Lines;
 using RetroIO.Protocols.X25.Runtime;
 using RetroX25.Desktop.ViewModels;
 

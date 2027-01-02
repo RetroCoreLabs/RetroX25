@@ -7,7 +7,7 @@
 
 using System;
 using System.Text;
-using RetroIO.Link.Models;
+using RetroIO.Protocols.Link.Models;
 using RetroIO.Protocols.X25.Models;
 using RetroX25.Desktop.Services;
 

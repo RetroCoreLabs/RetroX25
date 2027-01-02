@@ -13,7 +13,7 @@ using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
-using RetroIO.Link;
+using RetroIO.Protocols.Link;
 using RetroIO.Protocols.X25;
 using RetroIO.Protocols.X25.Client;
 using RetroIO.Protocols.X25.Modules;

@@ -13,7 +13,7 @@ using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
-using RetroIO.Link.Lapb;
+using RetroIO.Protocols.Link.Lapb;
 using RetroIO.Protocols.X25;
 using RetroIO.Protocols.X25.Common;
 using RetroX25.Desktop.Services;

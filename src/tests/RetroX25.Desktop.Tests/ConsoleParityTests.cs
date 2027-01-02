@@ -1081,7 +1081,7 @@ namespace RetroX25.Desktop.Tests
             {
                 Name = "LAPB1",
                 Enabled = true,
-                Mode = RetroIO.Link.TcpMode.Server,
+                Mode = RetroIO.Protocols.Link.TcpMode.Server,
                 Port = FreePort(),
                 RemoteMachineId = "201"
             };
@@ -1295,7 +1295,7 @@ namespace RetroX25.Desktop.Tests
             StatusWindow window = new StatusWindow(vm);
             ShowAndSettle(window);
 
-            vm.Table = StatisticsReader.Build(SnapshotWithBadCounts(), new RetroIO.Link.ILink[0], new List<RetroIO.Protocols.X25.Transport.ITransportInterface>());
+            vm.Table = StatisticsReader.Build(SnapshotWithBadCounts(), new RetroIO.Protocols.Link.ILink[0], new List<RetroIO.Protocols.X25.Transport.ITransportInterface>());
             Dispatcher.UIThread.RunJobs();
 
             string[] labels =
@@ -1346,7 +1346,7 @@ namespace RetroX25.Desktop.Tests
             snap.X25.ActiveVirtualCircuits = 3;
             snap.X25.TotalVirtualCircuits = 47;
 
-            StatisticsTable table = StatisticsReader.Build(snap, new RetroIO.Link.ILink[0], new List<RetroIO.Protocols.X25.Transport.ITransportInterface>());
+            StatisticsTable table = StatisticsReader.Build(snap, new RetroIO.Protocols.Link.ILink[0], new List<RetroIO.Protocols.X25.Transport.ITransportInterface>());
 
             Assert.That(table.Headers, Is.EqualTo(new List<string> { "Total" }));
             Assert.That(table.UptimeText, Is.EqualTo("2m 5s"));
@@ -1771,10 +1771,10 @@ namespace RetroX25.Desktop.Tests
             Assert.That(dialog.TryAccept(), Is.True, dialog.ValidationError);
             Assert.That(dialog.Result, Is.Not.Null);
             Assert.That(dialog.Result!.Name, Is.EqualTo("L1"));
-            Assert.That(dialog.Result.Mode, Is.EqualTo(RetroIO.Link.TcpMode.Server));
+            Assert.That(dialog.Result.Mode, Is.EqualTo(RetroIO.Protocols.Link.TcpMode.Server));
             Assert.That(dialog.Result.Port, Is.EqualTo(5555));
             Assert.That(dialog.Result.RemoteMachineId, Is.EqualTo("201"));
-            Assert.That(dialog.Result.ProtocolMode, Is.EqualTo(RetroIO.Link.ProtocolDetectionMode.X25Only));
+            Assert.That(dialog.Result.ProtocolMode, Is.EqualTo(RetroIO.Protocols.Link.ProtocolDetectionMode.X25Only));
         }
 
         /// <summary>
@@ -1790,13 +1790,13 @@ namespace RetroX25.Desktop.Tests
             using ServiceProvider provider = BuildServices(config, dialogs);
             TcpLapbInterfacesTabViewModel tab = provider.GetRequiredService<TcpLapbInterfacesTabViewModel>();
 
-            tab.AddEntry(new TcpLapbInterfaceConfig { Name = "A1", Mode = RetroIO.Link.TcpMode.Server, Port = 6001, RemoteMachineId = "301" });
+            tab.AddEntry(new TcpLapbInterfaceConfig { Name = "A1", Mode = RetroIO.Protocols.Link.TcpMode.Server, Port = 6001, RemoteMachineId = "301" });
             Assert.That(config.Routing.TcpLapbInterfaces.Count, Is.EqualTo(before + 1));
             Assert.That(tab.TcpLapbInterfaces.Count, Is.EqualTo(before + 1));
             Assert.That(tab.TcpLapbInterfaces[before].Name, Is.EqualTo("A1"));
             Assert.That(tab.TcpLapbInterfaces[before].Port, Is.EqualTo(6001));
 
-            tab.ReplaceEntry(before, new TcpLapbInterfaceConfig { Name = "A2", Mode = RetroIO.Link.TcpMode.Client, RemoteAddress = "10.0.0.5", Port = 6002, RemoteMachineId = "302" });
+            tab.ReplaceEntry(before, new TcpLapbInterfaceConfig { Name = "A2", Mode = RetroIO.Protocols.Link.TcpMode.Client, RemoteAddress = "10.0.0.5", Port = 6002, RemoteMachineId = "302" });
             Assert.That(config.Routing.TcpLapbInterfaces[before].Name, Is.EqualTo("A2"));
             Assert.That(tab.TcpLapbInterfaces[before].Mode, Is.EqualTo("Client"));
             Assert.That(tab.TcpLapbInterfaces[before].RemoteAddress, Is.EqualTo("10.0.0.5"));
@@ -1848,7 +1848,7 @@ namespace RetroX25.Desktop.Tests
             vm.StopSelectedCommand.Execute(null);
             Assert.That(vm.ActionText, Is.EqualTo("Stopped LAPB1"));
             WaitUntil(() => FindRow(vm, "LAPB1")!.State == LinkRowViewModel.RowState.Stopped, "the row to say Stopped");
-            Assert.That(runtimeService.Runtime.GetLink("LAPB1")!.Status, Is.EqualTo(RetroIO.Link.LinkStatus.Stopped), "the engine link was not stopped");
+            Assert.That(runtimeService.Runtime.GetLink("LAPB1")!.Status, Is.EqualTo(RetroIO.Protocols.Link.LinkStatus.Stopped), "the engine link was not stopped");
 
             vm.SelectedRow = FindRow(vm, "LAPB1");
             vm.StartSelectedCommand.Execute(null);
@@ -1986,7 +1986,7 @@ namespace RetroX25.Desktop.Tests
             byte[] frame = { 0x01, 0x00, 0x10, 0x01, 0x0B, 0x44, 0x23, 0x43, 0x02, 0x00, 0x00 };
             PacketRowViewModel row = new PacketRowViewModel(
                 new RetroIO.Protocols.X25.Models.LapbHistoryItem(
-                    Direction.RX, frame, RetroIO.Link.Models.LapbFrameType.Information, 0x01, 0x00, 0, 0, false, 7),
+                    Direction.RX, frame, RetroIO.Protocols.Link.Models.LapbFrameType.Information, 0x01, 0x00, 0, 0, false, 7),
                 false);
             System.Collections.Generic.List<PacketTreeNode> tree = row.BuildDetailTree();
             PacketTreeNode? lapbNode = FindNode(tree, "LAPB frame");

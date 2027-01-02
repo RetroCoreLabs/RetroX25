@@ -11,7 +11,7 @@ using System.IO.Ports;
 using System.Threading;
 using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
-using RetroIO.Link.Hdlc;
+using RetroIO.Protocols.Hdlc;
 using RetroIO.Protocols.X25.Client;
 using RetroIO.Protocols.X25.Routing;
 using RetroIO.Protocols.X25.Switch;

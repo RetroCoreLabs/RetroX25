@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using RetroIO.Link;
+using RetroIO.Protocols.Link;
 using RetroIO.Protocols.X25.Models;
 using RetroIO.Protocols.X25.Runtime;
 using RetroIO.Protocols.X25.Runtime.Transport;
@@ -16,7 +16,7 @@ using RetroIO.Protocols.X25.Transport;
 
 // The engine has two classes called LapbStatistics: the runtime-wide one (in StatisticsSnapshot)
 // and the one a single LAPB link keeps. These names keep them apart.
-using LinkLapbStatistics = RetroIO.Link.LapbStatistics;
+using LinkLapbStatistics = RetroIO.Protocols.Link.LapbStatistics;
 
 namespace RetroX25.Desktop.Services;
 

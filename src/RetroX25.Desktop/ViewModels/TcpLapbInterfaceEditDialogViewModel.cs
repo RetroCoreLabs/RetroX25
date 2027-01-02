@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.Logging;
-using RetroIO.Link;
+using RetroIO.Protocols.Link;
 using RetroIO.Protocols.X25.Runtime;
 
 namespace RetroX25.Desktop.ViewModels;

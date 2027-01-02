@@ -7,7 +7,7 @@
 
 using System;
 using Microsoft.Extensions.Logging;
-using RetroIO.Link;
+using RetroIO.Protocols.Link;
 using RetroIO.Protocols.X25;
 using RetroIO.Protocols.X25.Runtime;
 

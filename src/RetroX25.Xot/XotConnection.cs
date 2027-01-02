@@ -9,7 +9,7 @@ using System;
 using System.IO;
 using System.Net.Sockets;
 using System.Threading;
-using RetroIO.Link.Framing;
+using RetroIO.Protocols.Link.Framing;
 
 namespace RetroX25.Xot
 {

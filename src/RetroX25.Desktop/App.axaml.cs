@@ -17,7 +17,7 @@ using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using RetroIO.Link.Lapb;
+using RetroIO.Protocols.Link.Lapb;
 using RetroIO.Protocols.X25;
 using RetroIO.Protocols.X25.Common;
 using RetroIO.Protocols.X25.Runtime;

@@ -55,7 +55,7 @@ unless the window is also raised.
 | Link options | No modulo field; a window outside 1 to 7 is refused | `RetroIO.Lapb`, `LapbOptions.cs` |
 | State machine | Sequence arithmetic is hard-coded `& 0x07` in about 20 places | `RetroIO.Lapb`, `LapbLayer.cs` |
 | Control field | One byte only; sequence mask 0x07 | `RetroIO.Lapb`, `LapbControl.cs` |
-| SABME | Exists as a name for display only; no code sends or answers it | `RetroIO.Link`, `LapbControlField.cs` |
+| SABME | Exists as a name for display only; no code sends or answers it | `RetroIO.Protocols.Link`, `LapbControlField.cs` |
 
 In the Desktop app the LAPB modulo is fixed text ("8 (modulo 128 is not implemented)"), a loaded file that asks
 for 128 is refused with a message, and the LAPB window is limited to 1 to 7.

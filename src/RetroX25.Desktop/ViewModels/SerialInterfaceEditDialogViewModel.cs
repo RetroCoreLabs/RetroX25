@@ -10,8 +10,8 @@ using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
-using RetroIO.Link;
-using RetroIO.Link.Lines;
+using RetroIO.Protocols.Link;
+using RetroIO.Protocols.Link.Lines;
 using RetroIO.Protocols.X25;
 using RetroIO.Protocols.X25.Runtime;
 

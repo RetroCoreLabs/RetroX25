@@ -7,7 +7,7 @@
 
 using System;
 using System.Collections.Generic;
-using RetroIO.Link.Models;
+using RetroIO.Protocols.Link.Models;
 using RetroIO.Protocols.X25.Models;
 
 namespace RetroX25.Desktop.Services;

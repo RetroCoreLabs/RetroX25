@@ -16,7 +16,7 @@ using NUnit.Framework;
 using RetroIO.Protocols.X25;
 using RetroIO.Protocols.X25.Modules;
 using RetroIO.Protocols.X25.Monitor;
-using RetroIO.Link;
+using RetroIO.Protocols.Link;
 using RetroIO.Protocols.X25.Transport;
 using RetroIO.Protocols.X25.Runtime;
 using RetroX25.Desktop.Services;
