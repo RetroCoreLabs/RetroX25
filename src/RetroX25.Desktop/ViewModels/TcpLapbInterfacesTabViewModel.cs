@@ -224,7 +224,8 @@ public partial class TcpLapbInterfacesTabViewModel : ViewModelWithLogger
 
             bool confirmed = await _dialogService.ShowConfirmation(
                 "Confirm Delete",
-                $"Delete TCP-LAPB interface '{toDelete.Name}'?\n\nMode: {toDelete.Mode}\nRemote: {toDelete.RemoteMachineId}");
+                $"Delete TCP-LAPB interface '{toDelete.Name}'?\n\nMode: {toDelete.Mode}\nRemote: {toDelete.RemoteMachineId}",
+                "Delete");
 
             if (confirmed)
             {

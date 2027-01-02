@@ -48,7 +48,7 @@ namespace RetroX25.Desktop.Tests
 
             public void ShowError(string title, string message) { Warnings.Add("ERROR: " + message); }
 
-            public System.Threading.Tasks.Task<bool> ShowConfirmation(string title, string message) => System.Threading.Tasks.Task.FromResult(true);
+            public System.Threading.Tasks.Task<bool> ShowConfirmation(string title, string message, string action) => System.Threading.Tasks.Task.FromResult(true);
 
             public System.Threading.Tasks.Task<string?> ShowOpenFileDialog(string title, string? filters = null) => System.Threading.Tasks.Task.FromResult<string?>(null);
 

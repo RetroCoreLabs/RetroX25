@@ -22,8 +22,8 @@
 
         <!-- Status Bar (docked to bottom) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,4">
             <TextBlock Text="{Binding StatusText}"
@@ -33,8 +33,8 @@
 
         <!-- Action Buttons (docked to bottom, above status) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,8">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
@@ -51,19 +51,19 @@
 
         <!-- Help Text (docked to bottom, above buttons) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                Background="{DynamicResource UiWindowBrush}"
                 Padding="12,4">
             <StackPanel Spacing="2">
                 <TextBlock Text="{Binding CharModeIndicator}"
                            FontSize="11"
                            FontWeight="SemiBold"
-                           Foreground="{DynamicResource SystemAccentColor}"/>
+                           Foreground="{DynamicResource UiAccentBrush}"/>
                 <TextBlock Text="X.28 commands: CALL &lt;address&gt;, STAT, CLEAR, PAR?, SET &lt;param&gt;:&lt;value&gt; (press Enter to execute)"
                            FontSize="11"
-                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                           Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 <TextBlock Text="Special: Ctrl+P=DLE escape | Ctrl+A-Z=control codes | Ctrl+C=copy marked text (break when nothing is marked) | Characters sent immediately per X.3"
                            FontSize="11"
-                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                           Foreground="{DynamicResource UiTextSecondaryBrush}"/>
             </StackPanel>
         </Border>
 
@@ -71,7 +71,7 @@
         <Grid ColumnDefinitions="2*,4,*" Margin="12">
             <!-- Console Output (left side) -->
             <Border Grid.Column="0"
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    BorderBrush="{DynamicResource UiLineBrush}"
                     BorderThickness="1"
                     CornerRadius="4">
                 <DockPanel LastChildFill="True">
@@ -82,13 +82,13 @@
                     <ScrollViewer x:Name="ConsoleScroll"
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalScrollBarVisibility="Auto"
-                                  Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}"
+                                  Background="{DynamicResource UiWindowBrush}"
                                   Padding="8">
                         <!-- Selectable: mark with the mouse, then Ctrl+C or right-click Copy. -->
                         <SelectableTextBlock x:Name="ConsoleBox"
                                              Text="{Binding ConsoleText}"
-                                             FontFamily="Consolas,Courier New"
-                                             FontSize="12"
+                                             FontFamily="{DynamicResource UiMonoFont}"
+                                             FontSize="13"
                                              TextWrapping="NoWrap"/>
                     </ScrollViewer>
                 </DockPanel>
@@ -96,12 +96,12 @@
 
             <!-- Splitter -->
             <GridSplitter Grid.Column="1"
-                          Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                          Background="{DynamicResource UiPanelBrush}"
                           Width="4"/>
 
             <!-- X.3 Parameters (right side) -->
             <Border Grid.Column="2"
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    BorderBrush="{DynamicResource UiLineBrush}"
                     BorderThickness="1"
                     CornerRadius="4">
                 <DockPanel LastChildFill="True">
@@ -110,9 +110,9 @@
                                FontWeight="SemiBold"
                                Margin="8,8,8,4"/>
                     <ListBox ItemsSource="{Binding X3Parameters}"
-                             FontFamily="Consolas,Courier New"
+                             FontFamily="{DynamicResource UiMonoFont}"
                              FontSize="11"
-                             Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}"/>
+                             Background="{DynamicResource UiWindowBrush}"/>
                 </DockPanel>
             </Border>
         </Grid>

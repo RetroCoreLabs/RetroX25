@@ -21,10 +21,10 @@
                     <TextBlock Text="Interface Name:"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding Name}"
-                             Watermark="e.g., XOT0, XOT1"/>
+                             PlaceholderText="e.g., XOT0, XOT1"/>
                     <TextBlock Text="Unique name for this XOT interface (e.g., XOT0)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Enabled -->
@@ -39,8 +39,8 @@
                               SelectedItem="{Binding Mode}"
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Client dials the remote XOT end, Server accepts incoming connections, Both ways (peer) does both with ONE entry: it dials out for each call and accepts connections from the same peer"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Remote IP Address (Client mode) -->
@@ -48,10 +48,10 @@
                     <TextBlock Text="Remote IP Address:"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding RemoteIPAddress}"
-                             Watermark="192.168.1.100"/>
+                             PlaceholderText="192.168.1.100"/>
                     <TextBlock Text="IP address of remote XOT end. Client mode: where we dial. Both ways: where we dial AND the address connections are accepted from"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Remote Port -->
@@ -64,8 +64,8 @@
                                    FormatString="0"
                                    ShowButtonSpinner="True"/>
                     <TextBlock Text="TCP port on remote XOT server (standard XOT port is 1998)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Local Port (Server mode) -->
@@ -78,8 +78,8 @@
                                    FormatString="0"
                                    ShowButtonSpinner="True"/>
                     <TextBlock Text="TCP port we listen on (Server mode and Both ways; standard is 1998). Several entries may use the same port: connections are told apart by their source IP address"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Remote Machine ID -->
@@ -87,10 +87,10 @@
                     <TextBlock Text="Remote Machine ID:"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding RemoteMachineId}"
-                             Watermark="300"/>
+                             PlaceholderText="300"/>
                     <TextBlock Text="X.121 address of remote X.25 system (e.g., 300)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Window size and packet size the calls of this peer ask for (like a Cisco profile, one pair per peer) -->
@@ -104,9 +104,9 @@
                                    FormatString="0"
                                    ShowButtonSpinner="True"/>
                     <TextBlock Text="1 to 7. Empty: the window size of the X.25 settings. Calls placed to this peer ask for it in the Call Request, and calls from it are accepted with the size they ask for"
-                               FontSize="10"
+                               FontSize="11"
                                TextWrapping="Wrap"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                     <TextBlock Text="Packet size for this peer (optional):"
                                FontWeight="SemiBold"/>
                     <NumericUpDown x:Name="PacketSizeBox"
@@ -116,9 +116,9 @@
                                    FormatString="0"
                                    ShowButtonSpinner="True"/>
                     <TextBlock Text="Bytes of user data in a packet: 16, 32, 64, 128, 256, 512, 1024, 2048 or 4096. Empty: the packet size of the X.25 settings"
-                               FontSize="10"
+                               FontSize="11"
                                TextWrapping="Wrap"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Both ways: refuse unlisted source addresses -->
@@ -126,9 +126,9 @@
                     <CheckBox Content="Accept only listed peers (Both ways)"
                               IsChecked="{Binding AllowOnlyListedPeers}"/>
                     <TextBlock Text="Off: a connection from an address no entry lists is accepted as an unlisted peer. On: it is refused. XOT has no password or login: the source IP address is all there is, and everybody behind one NAT router shares one address."
-                               FontSize="10"
+                               FontSize="11"
                                TextWrapping="Wrap"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- TCP Keepalive -->
@@ -140,21 +140,21 @@
                     <TextBlock Text="Description (optional):"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding Description}"
-                             Watermark="Description of this interface"
+                             PlaceholderText="Description of this interface"
                              AcceptsReturn="True"
                              TextWrapping="Wrap"
                              Height="60"/>
                 </StackPanel>
 
                 <!-- Validation Error -->
-                <Border Background="#FFFFE0E0"
-                        BorderBrush="#FFFF0000"
+                <Border Background="{DynamicResource UiFaultBackgroundBrush}"
+                        BorderBrush="{DynamicResource UiFaultBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="8"
                         IsVisible="{Binding ValidationError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                     <TextBlock Text="{Binding ValidationError}"
-                               Foreground="#FFCC0000"
+                               Foreground="{DynamicResource UiFaultTextBrush}"
                                TextWrapping="Wrap"/>
                 </Border>
 

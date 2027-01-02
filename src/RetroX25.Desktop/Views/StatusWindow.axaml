@@ -21,8 +21,8 @@
 
         <!-- Button bar (docked to bottom) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,8">
             <DockPanel LastChildFill="True">
@@ -45,13 +45,13 @@
 
         <!-- Header (docked to top) -->
         <Border DockPanel.Dock="Top"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="12,8">
             <StackPanel Spacing="2">
                 <TextBlock Text="Statistics (auto-refreshes every second)"
-                           FontSize="14"
+                           FontSize="15"
                            FontWeight="SemiBold"/>
                 <TextBlock Name="HeaderText" Text="{Binding HeaderText}" FontSize="11"/>
             </StackPanel>

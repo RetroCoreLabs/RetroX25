@@ -9,11 +9,6 @@
         Width="1200" Height="760"
         MinWidth="900" MinHeight="600">
 
-    <!-- DataGrid StyleInclude (the grid is inside the routing view, which includes it as well) -->
-    <Window.Styles>
-        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
-    </Window.Styles>
-
     <!-- The same screen as the Routing tab of the Configuration window. -->
     <views:RoutingView/>
 

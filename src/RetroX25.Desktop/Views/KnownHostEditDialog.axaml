@@ -21,10 +21,10 @@
                     <TextBlock Text="Host Name:"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding Name}"
-                             Watermark="e.g., SerialGateway, RemoteHost"/>
+                             PlaceholderText="e.g., SerialGateway, RemoteHost"/>
                     <TextBlock Text="Friendly name for this known host"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Enabled -->
@@ -36,10 +36,10 @@
                     <TextBlock Text="Machine ID:"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding MachineId}"
-                             Watermark="100"/>
+                             PlaceholderText="100"/>
                     <TextBlock Text="X.121 address of this X.25 machine (e.g., 100)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Reachability -->
@@ -50,8 +50,8 @@
                               SelectedItem="{Binding Reachability}"
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Direct: reachable through an interface | Gateway: reachable through another machine"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Via -->
@@ -59,10 +59,10 @@
                     <TextBlock Text="Via:"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding Via}"
-                             Watermark="Serial0 or 100"/>
+                             PlaceholderText="Serial0 or 100"/>
                     <TextBlock Text="Interface name (for Direct) or gateway machine ID (for Gateway)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Description -->
@@ -70,21 +70,21 @@
                     <TextBlock Text="Description (optional):"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding Description}"
-                             Watermark="Description of this known host"
+                             PlaceholderText="Description of this known host"
                              AcceptsReturn="True"
                              TextWrapping="Wrap"
                              Height="60"/>
                 </StackPanel>
 
                 <!-- Validation Error -->
-                <Border Background="#FFFFE0E0"
-                        BorderBrush="#FFFF0000"
+                <Border Background="{DynamicResource UiFaultBackgroundBrush}"
+                        BorderBrush="{DynamicResource UiFaultBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="8"
                         IsVisible="{Binding ValidationError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                     <TextBlock Text="{Binding ValidationError}"
-                               Foreground="#FFCC0000"
+                               Foreground="{DynamicResource UiFaultTextBrush}"
                                TextWrapping="Wrap"/>
                 </Border>
 

@@ -11,17 +11,20 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Platform.Storage;
-using MsBox.Avalonia;
-using MsBox.Avalonia.Enums;
+using RetroFrame.Avalonia.Controls;
 
 namespace RetroX25.Desktop.Services;
 
 /// <summary>
-/// Implementation of IDialogService using Avalonia MessageBox and dialogs.
+/// Shows every message and question in RetroFrame's blocking window, the one look of all Retro programs, and the
+/// system's own file pickers.
 /// </summary>
 public class DialogService : IDialogService
 {
-    private Window? GetMainWindow()
+    // The name people see: the title of every blocking window.
+    private const string AppName = "RetroX25";
+
+    private static Window? GetMainWindow()
     {
         if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
@@ -30,33 +33,78 @@ public class DialogService : IDialogService
         return null;
     }
 
-    /// <inheritdoc/>
-    public void ShowInfo(string title, string message)
+    // The window the user is working in: a question from a tool window belongs on that window, not on the main one.
+    private static Window? GetActiveWindow()
     {
-        var msgBox = MessageBoxManager.GetMessageBoxStandard(title, message, ButtonEnum.Ok, Icon.Info);
-        msgBox.ShowAsync();
+        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            for (int i = 0; i < desktop.Windows.Count; i++)
+            {
+                if (desktop.Windows[i].IsActive)
+                {
+                    return desktop.Windows[i];
+                }
+            }
+
+            return desktop.MainWindow is { IsVisible: true } main ? main : null;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Divides a message into the window's heading and the sentence under it.
+    /// </summary>
+    /// <param name="title">The title the caller gave.</param>
+    /// <param name="message">The message; its first line says what it is about when it has more than one line.</param>
+    /// <returns>
+    /// The first line and the rest, or the title and the message when the message is one line.
+    /// </returns>
+    public static (string Heading, string? Text) Split(string title, string message)
+    {
+        int end = message.IndexOf('\n');
+        if (end < 0)
+        {
+            return message.EndsWith('?') ? (message, null) : (title, message);
+        }
+
+        return (message.Substring(0, end).TrimEnd(':', ' '), message.Substring(end + 1).Trim('\n'));
+    }
+
+    private static async Task<string?> AskAsync(DialogRequest request)
+    {
+        Window? owner = GetActiveWindow();
+        return owner != null ? await Dialogs.AskAsync(owner, request) : await Dialogs.AskOnScreenAsync(request);
+    }
+
+    private static void Say(DialogKind kind, string title, string message)
+    {
+        (string heading, string? text) = Split(title, message);
+        _ = AskAsync(new DialogRequest { AppName = AppName, Kind = kind, Heading = heading, Text = text, Cancel = "Close" });
     }
 
     /// <inheritdoc/>
-    public void ShowWarning(string title, string message)
-    {
-        var msgBox = MessageBoxManager.GetMessageBoxStandard(title, message, ButtonEnum.Ok, Icon.Warning);
-        msgBox.ShowAsync();
-    }
+    public void ShowInfo(string title, string message) => Say(DialogKind.Information, title, message);
 
     /// <inheritdoc/>
-    public void ShowError(string title, string message)
-    {
-        var msgBox = MessageBoxManager.GetMessageBoxStandard(title, message, ButtonEnum.Ok, Icon.Error);
-        msgBox.ShowAsync();
-    }
+    public void ShowWarning(string title, string message) => Say(DialogKind.Question, title, message);
 
     /// <inheritdoc/>
-    public async Task<bool> ShowConfirmation(string title, string message)
+    public void ShowError(string title, string message) => Say(DialogKind.Error, title, message);
+
+    /// <inheritdoc/>
+    public async Task<bool> ShowConfirmation(string title, string message, string action)
     {
-        var msgBox = MessageBoxManager.GetMessageBoxStandard(title, message, ButtonEnum.YesNo, Icon.Question);
-        var result = await msgBox.ShowAsync();
-        return result == ButtonResult.Yes;
+        (string heading, string? text) = Split(title, message);
+        string? answer = await AskAsync(new DialogRequest
+        {
+            AppName = AppName,
+            Kind = action == "Delete" ? DialogKind.Delete : DialogKind.Question,
+            Heading = heading,
+            Text = text,
+            Buttons = new[] { action },
+        });
+        return answer == action;
     }
 
     /// <inheritdoc/>

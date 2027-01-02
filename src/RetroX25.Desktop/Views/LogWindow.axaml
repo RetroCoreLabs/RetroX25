@@ -15,25 +15,20 @@
         <vm:LogWindowViewModel/>
     </Design.DataContext>
 
-    <!-- DataGrid StyleInclude - REQUIRED for DataGrid to work properly -->
-    <Window.Styles>
-        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
-    </Window.Styles>
-
     <!-- Main layout with DockPanel -->
     <DockPanel LastChildFill="True">
 
         <!-- Toolbar (docked to top) -->
         <Border DockPanel.Dock="Top"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="12,8">
             <Grid ColumnDefinitions="Auto,*,Auto">
                 <!-- Filter Controls -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16">
                     <!-- Log Level Filters -->
-                    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    <Border BorderBrush="{DynamicResource UiLineBrush}"
                             BorderThickness="1"
                             CornerRadius="4"
                             Padding="8,4">
@@ -47,7 +42,7 @@
                     </Border>
 
                     <!-- Text Filter -->
-                    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    <Border BorderBrush="{DynamicResource UiLineBrush}"
                             BorderThickness="1"
                             CornerRadius="4"
                             Padding="8,4">
@@ -55,7 +50,7 @@
                             <TextBlock Text="Filter:" VerticalAlignment="Center" FontWeight="SemiBold"/>
                             <TextBox Text="{Binding FilterText}"
                                      Width="200"
-                                     Watermark="Search logs..."
+                                     PlaceholderText="Search logs..."
                                      VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
@@ -76,8 +71,8 @@
 
         <!-- Status Bar (docked to bottom) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,4">
             <TextBlock Text="{Binding StatusText}"
@@ -88,7 +83,7 @@
         <!-- Main Content Area - Split View -->
         <Grid RowDefinitions="2*,4,*">
             <!-- Log List (top) -->
-            <Border Grid.Row="0" BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+            <Border Grid.Row="0" BorderBrush="{DynamicResource UiLineBrush}"
                     BorderThickness="0,0,0,1">
                 <DataGrid ItemsSource="{Binding LogEntries}"
                           SelectedItem="{Binding SelectedLog}"
@@ -108,7 +103,7 @@
 
             <!-- Splitter -->
             <GridSplitter Grid.Row="1"
-                          Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                          Background="{DynamicResource UiPanelBrush}"
                           HorizontalAlignment="Stretch"/>
 
             <!-- Log Details (bottom) -->
@@ -116,7 +111,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Spacing="8" IsVisible="{Binding SelectedLog, Converter={StaticResource NullToVisibilityConverter}}">
                         <!-- Full Message -->
-                        <Border Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                        <Border Background="{DynamicResource UiPanelBrush}"
                                 CornerRadius="4"
                                 Padding="12">
                             <StackPanel Spacing="8">
@@ -129,18 +124,18 @@
                                     <TextBlock Grid.Column="1"
                                                Text="{Binding SelectedLog.Category}"
                                                Margin="12,0,0,0"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                               Foreground="{DynamicResource UiTextSecondaryBrush}"
                                                VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="2"
                                                Text="{Binding SelectedLog.Timestamp, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss.fff}'}"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                               Foreground="{DynamicResource UiTextSecondaryBrush}"
                                                FontSize="11"
                                                VerticalAlignment="Center"/>
                                 </Grid>
 
                                 <!-- Message -->
                                 <TextBlock Text="{Binding SelectedLog.Message}"
-                                           FontFamily="Consolas,Courier New"
+                                           FontFamily="{DynamicResource UiMonoFont}"
                                            TextWrapping="Wrap"
                                            Margin="0,8,0,0"/>
                             </StackPanel>

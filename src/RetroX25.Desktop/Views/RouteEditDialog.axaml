@@ -26,22 +26,22 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <TextBlock Text="{Binding KindHelp}" TextWrapping="Wrap" FontSize="11"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- The digits -->
                 <StackPanel Spacing="4" IsVisible="{Binding HasMatch}">
                     <TextBlock Text="{Binding MatchLabel}" FontWeight="SemiBold"/>
-                    <TextBox Name="MatchBox" Text="{Binding Match}" Watermark="{Binding MatchWatermark}"/>
+                    <TextBox Name="MatchBox" Text="{Binding Match}" PlaceholderText="{Binding MatchWatermark}"/>
                     <TextBlock Text="{Binding MatchCountry}" FontSize="11"
                                IsVisible="{Binding MatchCountry, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Name -->
                 <StackPanel Spacing="4">
                     <TextBlock Text="Name" FontWeight="SemiBold"/>
-                    <TextBox Name="NameBox" Text="{Binding Name}" Watermark="for example Sweden, Gateway, Terminals"/>
+                    <TextBox Name="NameBox" Text="{Binding Name}" PlaceholderText="for example Sweden, Gateway, Terminals"/>
                 </StackPanel>
 
                 <!-- Where calls go -->
@@ -54,7 +54,7 @@
 
                 <StackPanel Spacing="4" IsVisible="{Binding IsHunt}">
                     <TextBlock Text="Lines of the hunt group" FontWeight="SemiBold"/>
-                    <TextBox Text="{Binding HuntPortsText}" Watermark="line names separated by commas"/>
+                    <TextBox Text="{Binding HuntPortsText}" PlaceholderText="line names separated by commas"/>
                 </StackPanel>
 
                 <!-- Backups, in order -->
@@ -75,7 +75,7 @@
                         <Button Grid.Column="2" Content="Add backup" Command="{Binding AddBackupCommand}"/>
                     </Grid>
                     <TextBlock Text="{Binding BackupOrderText}" TextWrapping="Wrap" FontSize="11"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <CheckBox Content="Route is on" IsChecked="{Binding Enabled}"/>
@@ -86,19 +86,19 @@
                 </StackPanel>
 
                 <!-- Live check -->
-                <Border Background="#22F44336" BorderBrush="#F44336" BorderThickness="1" CornerRadius="4" Padding="8"
+                <Border Background="{DynamicResource UiFaultBackgroundBrush}" BorderBrush="{DynamicResource UiFaultBrush}" BorderThickness="1" CornerRadius="4" Padding="8"
                         IsVisible="{Binding ValidationError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                     <TextBlock Name="ErrorText" Text="{Binding ValidationError}" TextWrapping="Wrap"/>
                 </Border>
 
                 <!-- Preview -->
-                <Border Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                        BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border Background="{DynamicResource UiPanelBrush}"
+                        BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1" CornerRadius="4" Padding="8">
                     <StackPanel Spacing="4">
                         <TextBlock Text="Preview: where would this number go?" FontWeight="SemiBold"/>
                         <TextBox Text="{Binding PreviewNumber}"/>
-                        <TextBlock Name="PreviewText" Text="{Binding PreviewText}" TextWrapping="Wrap" FontSize="12"/>
+                        <TextBlock Name="PreviewText" Text="{Binding PreviewText}" TextWrapping="Wrap" FontSize="13"/>
                     </StackPanel>
                 </Border>
 

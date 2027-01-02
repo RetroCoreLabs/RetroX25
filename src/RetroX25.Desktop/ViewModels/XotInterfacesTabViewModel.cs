@@ -218,7 +218,8 @@ public partial class XotInterfacesTabViewModel : ViewModelWithLogger
 
             var confirmed = await _dialogService.ShowConfirmation(
                 "Confirm Delete",
-                $"Delete XOT interface '{interfaceToDelete.Name}'?\n\nMode: {interfaceToDelete.Mode}\nRemote: {interfaceToDelete.RemoteMachineId}");
+                $"Delete XOT interface '{interfaceToDelete.Name}'?\n\nMode: {interfaceToDelete.Mode}\nRemote: {interfaceToDelete.RemoteMachineId}",
+                "Delete");
 
             if (confirmed)
             {

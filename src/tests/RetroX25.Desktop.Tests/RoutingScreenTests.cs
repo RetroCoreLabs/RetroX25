@@ -48,7 +48,7 @@ namespace RetroX25.Desktop.Tests
 
             public void ShowError(string title, string message) { LastError = message; }
 
-            public Task<bool> ShowConfirmation(string title, string message)
+            public Task<bool> ShowConfirmation(string title, string message, string action)
             {
                 ConfirmCount++;
                 return Task.FromResult(ConfirmAnswer);
@@ -127,8 +127,8 @@ namespace RetroX25.Desktop.Tests
 
             Assert.That(vm.Routes[2].Match, Does.Contain("2402").And.Contain("Sweden"), "the network is named with its country");
             Assert.That(vm.Routes[2].Target, Is.EqualTo("x75-gw, then backup 1 nordic"), "the backup order is shown");
-            Assert.That(vm.Routes[0].KindBrush, Is.Not.Null);
-            Assert.That(RouteRow.KindColour(X121RouteType.Dnic), Is.Not.EqualTo(RouteRow.KindColour(X121RouteType.Dcc)));
+            Assert.That(vm.Routes[0].KindTile, Is.EqualTo("UiItem" + RouteRow.KindColourName(vm.Routes[0].Type) + "TileBrush"));
+            Assert.That(RouteRow.KindColourName(X121RouteType.Dnic), Is.Not.EqualTo(RouteRow.KindColourName(X121RouteType.Dcc)));
         }
 
         /// <summary>

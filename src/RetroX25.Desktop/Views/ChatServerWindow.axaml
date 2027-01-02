@@ -8,11 +8,6 @@
         Width="800" Height="500"
         MinWidth="600" MinHeight="350">
 
-    <!-- DataGrid StyleInclude - REQUIRED for DataGrid to render -->
-    <Window.Styles>
-        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
-    </Window.Styles>
-
     <DockPanel LastChildFill="True" Margin="8">
         <TextBlock DockPanel.Dock="Bottom" Margin="0,8,0,0" Text="{Binding StatusText}" />
 

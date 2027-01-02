@@ -5,7 +5,7 @@
 // RetroX25 - Accessing yesterday's X.25 networks with today's standards
 //
 
-using Avalonia.Media;
+using RetroX25.Desktop.Views;
 using RetroX25.Desktop.Services;
 
 namespace RetroX25.Desktop.ViewModels;
@@ -27,7 +27,7 @@ public sealed class XotPeerLineViewModel
         State = row.State;
         Behaviour = row.Behaviour;
         Detail = row.Detail;
-        StateBrush = row.Health == LinkHealth.Up ? Brushes.Green : row.Health == LinkHealth.Down ? Brushes.Red : Brushes.Gray;
+        StateColour = row.Health == LinkHealth.Up ? ThemeColour.Good : row.Health == LinkHealth.Down ? ThemeColour.Fault : ThemeColour.Quiet;
         Text = row.FullText;
     }
 
@@ -47,7 +47,7 @@ public sealed class XotPeerLineViewModel
     public string Detail { get; }
 
     /// <summary>Gets the colour of the state: green up, red down, grey not decided.</summary>
-    public IBrush StateBrush { get; }
+    public string StateColour { get; }
 
     /// <summary>Gets all the text of the line in one string, used to tell whether it changed.</summary>
     public string Text { get; }

@@ -20,8 +20,8 @@
 
         <!-- Status Bar (docked to bottom) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,4">
             <Grid ColumnDefinitions="*,Auto">
@@ -38,8 +38,8 @@
 
         <!-- Button Bar (docked to bottom, above status) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,8">
             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -55,26 +55,26 @@
 
         <!-- Help Text (docked to bottom, above buttons) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                Background="{DynamicResource UiWindowBrush}"
                 Padding="12,4">
             <StackPanel Spacing="2">
                 <TextBlock Text="LocalTAD Protocol handles PAD connections to address 200"
                            FontSize="11"
-                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                           Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 <TextBlock Text="Select a session from the list to view detailed information"
                            FontSize="11"
-                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                           Foreground="{DynamicResource UiTextSecondaryBrush}"/>
             </StackPanel>
         </Border>
 
         <!-- Header (docked to top) -->
         <Border DockPanel.Dock="Top"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="12,8">
             <TextBlock Text="Built-in LocalTAD Protocol Server (Address: 200)"
-                       FontSize="14"
+                       FontSize="15"
                        FontWeight="SemiBold"/>
         </Border>
 
@@ -82,7 +82,7 @@
         <Grid ColumnDefinitions="*,4,*,4,*" Margin="12">
             <!-- Sessions List (left) -->
             <Border Grid.Column="0"
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    BorderBrush="{DynamicResource UiLineBrush}"
                     BorderThickness="1"
                     CornerRadius="4">
                 <DockPanel LastChildFill="True">
@@ -92,8 +92,8 @@
                                Margin="8,8,8,4"/>
                     <ListBox ItemsSource="{Binding Sessions}"
                              SelectedItem="{Binding SelectedSession}"
-                             Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}"
-                             FontFamily="Consolas,Courier New"
+                             Background="{DynamicResource UiWindowBrush}"
+                             FontFamily="{DynamicResource UiMonoFont}"
                              FontSize="11">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
@@ -108,12 +108,12 @@
 
             <!-- Splitter 1 -->
             <GridSplitter Grid.Column="1"
-                          Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                          Background="{DynamicResource UiPanelBrush}"
                           Width="4"/>
 
             <!-- Session Details (middle) -->
             <Border Grid.Column="2"
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    BorderBrush="{DynamicResource UiLineBrush}"
                     BorderThickness="1"
                     CornerRadius="4">
                 <DockPanel LastChildFill="True">
@@ -122,10 +122,10 @@
                                FontWeight="SemiBold"
                                Margin="8,8,8,4"/>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
-                                  Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}"
+                                  Background="{DynamicResource UiWindowBrush}"
                                   Padding="8">
                         <TextBlock Text="{Binding SessionDetails}"
-                                   FontFamily="Consolas,Courier New"
+                                   FontFamily="{DynamicResource UiMonoFont}"
                                    FontSize="11"
                                    TextWrapping="Wrap"/>
                     </ScrollViewer>
@@ -134,12 +134,12 @@
 
             <!-- Splitter 2 -->
             <GridSplitter Grid.Column="3"
-                          Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                          Background="{DynamicResource UiPanelBrush}"
                           Width="4"/>
 
             <!-- X.3 Parameters (right) -->
             <Border Grid.Column="4"
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    BorderBrush="{DynamicResource UiLineBrush}"
                     BorderThickness="1"
                     CornerRadius="4">
                 <DockPanel LastChildFill="True">
@@ -148,10 +148,10 @@
                                FontWeight="SemiBold"
                                Margin="8,8,8,4"/>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"
-                                  Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}"
+                                  Background="{DynamicResource UiWindowBrush}"
                                   Padding="8">
                         <TextBlock Text="{Binding X3Parameters}"
-                                   FontFamily="Consolas,Courier New"
+                                   FontFamily="{DynamicResource UiMonoFont}"
                                    FontSize="11"
                                    TextWrapping="Wrap"/>
                     </ScrollViewer>

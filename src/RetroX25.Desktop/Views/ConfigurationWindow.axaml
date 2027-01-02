@@ -21,8 +21,8 @@
 
         <!-- Status Bar (docked to bottom) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,4">
             <Grid ColumnDefinitions="*,Auto">
@@ -35,8 +35,8 @@
 
         <!-- Button Bar (docked to bottom, above status) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,8">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
@@ -66,13 +66,13 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="16" Spacing="16">
                         <!-- History Section -->
-                        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        <Border BorderBrush="{DynamicResource UiLineBrush}"
                                 BorderThickness="1"
                                 CornerRadius="4"
                                 Padding="12">
                             <StackPanel Spacing="12">
                                 <TextBlock Text="History Settings"
-                                           FontSize="16"
+                                           FontSize="15"
                                            FontWeight="SemiBold"/>
 
                                 <Grid ColumnDefinitions="200,*" RowDefinitions="Auto">
@@ -89,7 +89,7 @@
 
                                 <TextBlock Text="Maximum number of history items to keep in memory."
                                            FontSize="11"
-                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                           Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -101,13 +101,13 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="16" Spacing="16">
                         <!-- Timer Section -->
-                        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        <Border BorderBrush="{DynamicResource UiLineBrush}"
                                 BorderThickness="1"
                                 CornerRadius="4"
                                 Padding="12">
                             <StackPanel Spacing="12">
                                 <TextBlock Text="LAPB Timers"
-                                           FontSize="16"
+                                           FontSize="15"
                                            FontWeight="SemiBold"/>
 
                                 <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
@@ -144,7 +144,7 @@
 
                                 <TextBlock TextWrapping="Wrap"
                                            FontSize="11"
-                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                                           Foreground="{DynamicResource UiTextSecondaryBrush}">
                                     <Run>T1: Response timeout (ITU-T X.25: 3000ms recommended)</Run><LineBreak/>
                                     <Run>T2: Acknowledgment delay (Must be ≤ T1/2)</Run><LineBreak/>
                                     <Run>T3: Idle supervision (0 = disabled, DCE mode only)</Run>
@@ -153,13 +153,13 @@
                         </Border>
 
                         <!-- Parameters Section -->
-                        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        <Border BorderBrush="{DynamicResource UiLineBrush}"
                                 BorderThickness="1"
                                 CornerRadius="4"
                                 Padding="12">
                             <StackPanel Spacing="12">
                                 <TextBlock Text="LAPB Parameters"
-                                           FontSize="16"
+                                           FontSize="15"
                                            FontWeight="SemiBold"/>
 
                                 <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
@@ -209,7 +209,7 @@
 
                                 <TextBlock TextWrapping="Wrap"
                                            FontSize="11"
-                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                                           Foreground="{DynamicResource UiTextSecondaryBrush}">
                                     <Run FontWeight="SemiBold">DTE Mode:</Run><Run> User equipment (terminals, hosts)</Run><LineBreak/>
                                     <Run FontWeight="SemiBold">DCE Mode:</Run><Run> Network equipment (switches, PADs)</Run><LineBreak/>
                                     <Run>For peer-to-peer connections, both sides should use DTE mode.</Run>
@@ -225,13 +225,13 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="16" Spacing="16">
                         <!-- Identity Section -->
-                        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        <Border BorderBrush="{DynamicResource UiLineBrush}"
                                 BorderThickness="1"
                                 CornerRadius="4"
                                 Padding="12">
                             <StackPanel Spacing="12">
                                 <TextBlock Text="X.25 Identity"
-                                           FontSize="16"
+                                           FontSize="15"
                                            FontWeight="SemiBold"/>
 
                                 <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto" RowSpacing="8">
@@ -253,18 +253,18 @@
                                 <TextBlock Text="Local Machine ID is the X.121 address for this system (e.g., '200' for built-in TAD server)."
                                            TextWrapping="Wrap"
                                            FontSize="11"
-                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                           Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                             </StackPanel>
                         </Border>
 
                         <!-- Packet Parameters Section -->
-                        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        <Border BorderBrush="{DynamicResource UiLineBrush}"
                                 BorderThickness="1"
                                 CornerRadius="4"
                                 Padding="12">
                             <StackPanel Spacing="12">
                                 <TextBlock Text="Packet Parameters"
-                                           FontSize="16"
+                                           FontSize="15"
                                            FontWeight="SemiBold"/>
 
                                 <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
@@ -299,13 +299,13 @@
                         </Border>
 
                         <!-- Timer Section -->
-                        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        <Border BorderBrush="{DynamicResource UiLineBrush}"
                                 BorderThickness="1"
                                 CornerRadius="4"
                                 Padding="12">
                             <StackPanel Spacing="12">
                                 <TextBlock Text="X.25 Timers"
-                                           FontSize="16"
+                                           FontSize="15"
                                            FontWeight="SemiBold"/>
 
                                 <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
@@ -352,7 +352,7 @@
 
                                 <TextBlock TextWrapping="Wrap"
                                            FontSize="11"
-                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                                           Foreground="{DynamicResource UiTextSecondaryBrush}">
                                     <Run>T20: Restart request timeout (ITU-T: 180s)</Run><LineBreak/>
                                     <Run>T21: Call request timeout (ITU-T: 200s)</Run><LineBreak/>
                                     <Run>T22: Reset request timeout (ITU-T: 180s)</Run><LineBreak/>
@@ -368,13 +368,13 @@
             <TabItem Header="Telnet PAD">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="16" Spacing="16">
-                        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        <Border BorderBrush="{DynamicResource UiLineBrush}"
                                 BorderThickness="1"
                                 CornerRadius="4"
                                 Padding="12">
                             <StackPanel Spacing="12">
                                 <TextBlock Text="Telnet PAD"
-                                           FontSize="16"
+                                           FontSize="15"
                                            FontWeight="SemiBold"/>
 
                                 <CheckBox Name="TelnetPadEnabledCheck"
@@ -418,7 +418,7 @@
 
                                 <TextBlock TextWrapping="Wrap"
                                            FontSize="11"
-                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                                           Foreground="{DynamicResource UiTextSecondaryBrush}">
                                     <Run>With this on, a normal terminal program can use a PAD of its own. Connect with</Run><LineBreak/>
                                     <Run FontWeight="SemiBold">telnet 127.0.0.1 2323</Run><Run>, then type </Run><Run FontWeight="SemiBold">CALL 23430200</Run><Run> at the PAD&gt; prompt.</Run><LineBreak/>
                                     <Run>Each connection gets its own PAD. The bind address 127.0.0.1 lets only this computer connect;</Run><LineBreak/>

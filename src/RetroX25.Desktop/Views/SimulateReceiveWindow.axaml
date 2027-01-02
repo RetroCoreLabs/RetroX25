@@ -19,8 +19,8 @@
 
         <!-- Status Bar at Bottom -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,6">
             <TextBlock FontSize="11" VerticalAlignment="Center">
@@ -34,15 +34,15 @@
             <StackPanel Spacing="12">
 
                 <!-- Device Selection Section -->
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="12">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Target Device" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Target Device" FontSize="15" FontWeight="SemiBold"/>
                         <TextBlock Text="Select the device or routing layer to inject packets into:"
                                    FontSize="11"
-                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   Foreground="{DynamicResource UiTextSecondaryBrush}"
                                    TextWrapping="Wrap"/>
                         <ComboBox ItemsSource="{Binding AvailableDevices}"
                                   SelectedItem="{Binding SelectedDevice}"
@@ -52,12 +52,12 @@
                 </Border>
 
                 <!-- Packet Library Tabs -->
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="12">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Packet Library" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Packet Library" FontSize="15" FontWeight="SemiBold"/>
 
                         <TabControl>
                             <!-- LAPB Tab -->
@@ -71,12 +71,12 @@
                                                 <StackPanel Spacing="4">
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="11"/>
                                                     <TextBlock Text="{Binding Description}"
-                                                               FontSize="10"
-                                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                               FontSize="11"
+                                                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                                                     <TextBlock Text="{Binding HexData}"
-                                                               FontFamily="Consolas,Courier New"
-                                                               FontSize="10"
-                                                               Foreground="{DynamicResource SystemAccentColor}"/>
+                                                               FontFamily="{DynamicResource UiMonoFont}"
+                                                               FontSize="11"
+                                                               Foreground="{DynamicResource UiAccentBrush}"/>
                                                 </StackPanel>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
@@ -99,12 +99,12 @@
                                                 <StackPanel Spacing="4">
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="11"/>
                                                     <TextBlock Text="{Binding Description}"
-                                                               FontSize="10"
-                                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                               FontSize="11"
+                                                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                                                     <TextBlock Text="{Binding HexData}"
-                                                               FontFamily="Consolas,Courier New"
-                                                               FontSize="10"
-                                                               Foreground="{DynamicResource SystemAccentColor}"/>
+                                                               FontFamily="{DynamicResource UiMonoFont}"
+                                                               FontSize="11"
+                                                               Foreground="{DynamicResource UiAccentBrush}"/>
                                                 </StackPanel>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
@@ -119,19 +119,19 @@
                 </Border>
 
                 <!-- Custom Hex Input Section -->
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="12">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Custom Hex Input" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Custom Hex Input" FontSize="15" FontWeight="SemiBold"/>
                         <TextBlock Text="Enter hex data (spaces optional): e.g. '01 3F 00 64' or '013F0064'"
                                    FontSize="11"
-                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   Foreground="{DynamicResource UiTextSecondaryBrush}"
                                    TextWrapping="Wrap"/>
                         <TextBox Text="{Binding CustomHexInput}"
-                                 Watermark="Enter hex bytes..."
-                                 FontFamily="Consolas,Courier New"
+                                 PlaceholderText="Enter hex bytes..."
+                                 FontFamily="{DynamicResource UiMonoFont}"
                                  AcceptsReturn="False"/>
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <Button Content="Send Custom Hex"
@@ -145,17 +145,17 @@
                 </Border>
 
                 <!-- Last Sent Packet Display -->
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="12">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="Last Sent Packet" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Last Sent Packet" FontSize="15" FontWeight="SemiBold"/>
                         <TextBlock Text="{Binding LastSentPacket}"
-                                   FontFamily="Consolas,Courier New"
+                                   FontFamily="{DynamicResource UiMonoFont}"
                                    FontSize="11"
                                    TextWrapping="Wrap"
-                                   Foreground="{DynamicResource SystemAccentColor}"/>
+                                   Foreground="{DynamicResource UiAccentBrush}"/>
                     </StackPanel>
                 </Border>
 

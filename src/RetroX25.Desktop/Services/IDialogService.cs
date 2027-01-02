@@ -37,12 +37,13 @@ public interface IDialogService
     void ShowError(string title, string message);
 
     /// <summary>
-    /// Shows a confirmation dialog with Yes/No buttons.
+    /// Asks before something is done, with a button that says what it does and Cancel.
     /// </summary>
     /// <param name="title">Dialog title</param>
     /// <param name="message">Message content</param>
-    /// <returns>True if user clicked Yes, false otherwise</returns>
-    Task<bool> ShowConfirmation(string title, string message);
+    /// <param name="action">The word on the button that does it ("Delete", "Exit")</param>
+    /// <returns>True if the user chose the action, false otherwise</returns>
+    Task<bool> ShowConfirmation(string title, string message, string action);
 
     /// <summary>
     /// Shows an open file dialog.

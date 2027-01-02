@@ -9,7 +9,7 @@
         <!-- Header -->
         <TextBlock Grid.Row="0"
                    Text="TCP LAPB Interfaces - LAPB (the X.25 link layer) carried over a TCP connection"
-                   FontSize="14"
+                   FontSize="15"
                    FontWeight="SemiBold"
                    Margin="0,0,0,12"/>
 
@@ -18,7 +18,7 @@
 
             <!-- List of TCP-LAPB interfaces -->
             <Border Grid.Column="0"
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    BorderBrush="{DynamicResource UiLineBrush}"
                     BorderThickness="1"
                     CornerRadius="4"
                     Padding="8"
@@ -68,8 +68,8 @@
 
         <!-- Status bar -->
         <Border Grid.Row="2"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="8,4"
                 Margin="0,12,0,0">

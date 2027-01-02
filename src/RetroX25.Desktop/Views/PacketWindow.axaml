@@ -16,11 +16,6 @@
         <vm:PacketWindowViewModel/>
     </Design.DataContext>
 
-    <!-- DataGrid StyleInclude - REQUIRED for DataGrid to work properly -->
-    <Window.Styles>
-        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
-    </Window.Styles>
-
     <!-- KeyBindings -->
     <Window.KeyBindings>
         <KeyBinding Gesture="F5" Command="{Binding RefreshCommand}"/>
@@ -33,8 +28,8 @@
 
         <!-- Toolbar (docked to top) -->
         <Border DockPanel.Dock="Top"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="12,8">
             <StackPanel Spacing="8">
@@ -42,7 +37,7 @@
                 <!-- Filter Controls -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16">
                     <!-- Direction Filters -->
-                    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    <Border BorderBrush="{DynamicResource UiLineBrush}"
                             BorderThickness="1"
                             CornerRadius="4"
                             Padding="8,4">
@@ -54,7 +49,7 @@
                     </Border>
 
                     <!-- Layer Filters -->
-                    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    <Border BorderBrush="{DynamicResource UiLineBrush}"
                             BorderThickness="1"
                             CornerRadius="4"
                             Padding="8,4">
@@ -84,7 +79,7 @@
 
             <!-- Second row of filters: LAPB frame class, X.25 packet group, channel number, errors -->
             <WrapPanel Orientation="Horizontal">
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,0,16,4">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock Text="LAPB frame:" VerticalAlignment="Center" FontWeight="SemiBold"/>
@@ -94,7 +89,7 @@
                     </StackPanel>
                 </Border>
 
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,0,16,4">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock Text="X.25 packet:" VerticalAlignment="Center" FontWeight="SemiBold"/>
@@ -107,18 +102,18 @@
                     </StackPanel>
                 </Border>
 
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,0,16,4">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock Text="Channel (LCN):" VerticalAlignment="Center" FontWeight="SemiBold"/>
-                        <TextBox Name="FilterLcn" Text="{Binding LcnFilterText}" Width="70" Watermark="all"
+                        <TextBox Name="FilterLcn" Text="{Binding LcnFilterText}" Width="70" PlaceholderText="all"
                                  ToolTip.Tip="Show only X.25 packets on this logical channel number. Empty shows all."/>
                         <Button Command="{Binding ToggleLcnFilterCommand}" Content="Use selected"
                                 ToolTip.Tip="Take the channel number of the selected packet, or clear the filter"/>
                     </StackPanel>
                 </Border>
 
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,0,16,4">
                     <CheckBox Name="FilterErrors" IsChecked="{Binding ErrorsOnly}" Content="Errors only"/>
                 </Border>
@@ -128,8 +123,8 @@
 
         <!-- Status Bar (docked to bottom) -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,4">
             <Grid ColumnDefinitions="Auto,16,*">
@@ -140,8 +135,8 @@
                 <TextBlock Grid.Column="2"
                            Text="{Binding StatisticsText}"
                            FontSize="11"
-                           FontFamily="Consolas,Courier New"
-                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                           FontFamily="{DynamicResource UiMonoFont}"
+                           Foreground="{DynamicResource UiTextSecondaryBrush}"
                            VerticalAlignment="Center"/>
             </Grid>
         </Border>
@@ -149,7 +144,7 @@
         <!-- Main Content Area - Split View -->
         <Grid RowDefinitions="*,4,1.5*">
             <!-- Packet List (top) -->
-            <Border Grid.Row="0" BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+            <Border Grid.Row="0" BorderBrush="{DynamicResource UiLineBrush}"
                     BorderThickness="0,0,0,1">
                 <DataGrid ItemsSource="{Binding Packets}"
                           SelectedItem="{Binding SelectedPacket}"
@@ -177,7 +172,7 @@
 
             <!-- Splitter -->
             <GridSplitter Grid.Row="1"
-                          Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                          Background="{DynamicResource UiPanelBrush}"
                           HorizontalAlignment="Stretch"/>
 
             <!-- Packet Details (bottom) -->
@@ -186,7 +181,7 @@
                     <!-- Summary line of the selected packet -->
                     <TextBlock Grid.Row="0"
                                Text="{Binding SelectedPacketSummary}"
-                               FontFamily="Consolas,Courier New"
+                               FontFamily="{DynamicResource UiMonoFont}"
                                FontWeight="SemiBold"
                                Margin="0,0,0,8"
                                TextTrimming="CharacterEllipsis"/>
@@ -195,14 +190,14 @@
                         <!-- Detail tree, like the middle pane of Wireshark. Every heading starts open; click a
                              line to mark its bytes in the dump on the right. -->
                         <Border Grid.Column="0"
-                                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                Background="{DynamicResource UiPanelBrush}"
                                 CornerRadius="6"
                                 Padding="4">
                             <TreeView Name="DetailTree"
                                       ItemsSource="{Binding DetailTree}"
                                       SelectedItem="{Binding SelectedNode, Mode=TwoWay}"
-                                      FontFamily="Consolas,Courier New"
-                                      FontSize="12"
+                                      FontFamily="{DynamicResource UiMonoFont}"
+                                      FontSize="13"
                                       Background="Transparent">
                                 <TreeView.Styles>
                                     <Style Selector="TreeViewItem">
@@ -224,14 +219,14 @@
 
                         <!-- The bytes. The ones that belong to the clicked tree line are lit. -->
                         <Border Grid.Column="2"
-                                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                Background="{DynamicResource UiPanelBrush}"
                                 CornerRadius="6"
                                 Padding="10">
                             <Grid RowDefinitions="*,6,*">
                             <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
                                 <StackPanel Spacing="10">
-                                    <TextBlock Text="BYTES" FontSize="10" FontWeight="SemiBold" LetterSpacing="1.5"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                    <TextBlock Text="BYTES" FontSize="11" FontWeight="SemiBold" LetterSpacing="1.5"
+                                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                                     <ItemsControl Name="HexDump" ItemsSource="{Binding HexBytes}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
@@ -244,26 +239,26 @@
                                                         Classes.lit="{Binding IsHighlighted}">
                                                     <Border.Styles>
                                                         <Style Selector="Border.lit">
-                                                            <Setter Property="Background" Value="{DynamicResource SystemAccentColor}"/>
+                                                            <Setter Property="Background" Value="{DynamicResource UiAccentBrush}"/>
                                                         </Style>
                                                         <Style Selector="Border.lit TextBlock">
-                                                            <Setter Property="Foreground" Value="White"/>
+                                                            <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}"/>
                                                             <Setter Property="FontWeight" Value="Bold"/>
                                                         </Style>
                                                     </Border.Styles>
                                                     <TextBlock Text="{Binding Text}"
-                                                               FontFamily="Consolas,Courier New"
-                                                               FontSize="12"/>
+                                                               FontFamily="{DynamicResource UiMonoFont}"
+                                                               FontSize="13"/>
                                                 </Border>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
 
-                                    <TextBlock Text="TEXT" FontSize="10" FontWeight="SemiBold" LetterSpacing="1.5"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                    <TextBlock Text="TEXT" FontSize="11" FontWeight="SemiBold" LetterSpacing="1.5"
+                                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                                     <SelectableTextBlock Text="{Binding SelectedPacketAscii}"
-                                                         FontFamily="Consolas,Courier New"
-                                                         FontSize="12"
+                                                         FontFamily="{DynamicResource UiMonoFont}"
+                                                         FontSize="13"
                                                          TextWrapping="Wrap"/>
                                 </StackPanel>
                             </ScrollViewer>
@@ -274,11 +269,11 @@
                                  Always shown below the splitter; drag the splitter to give it more or less room. -->
                             <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
                                 <StackPanel Spacing="10">
-                                    <TextBlock Text="DECODED FIELDS (PLAIN TEXT)" FontSize="10" FontWeight="SemiBold" LetterSpacing="1.5"
-                                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                    <TextBlock Text="DECODED FIELDS (PLAIN TEXT)" FontSize="11" FontWeight="SemiBold" LetterSpacing="1.5"
+                                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                                     <SelectableTextBlock Name="DetailText"
                                                          Text="{Binding SelectedPacketDetail}"
-                                                         FontFamily="Consolas,Courier New"
+                                                         FontFamily="{DynamicResource UiMonoFont}"
                                                          FontSize="11"
                                                          TextWrapping="Wrap"/>
                                 </StackPanel>

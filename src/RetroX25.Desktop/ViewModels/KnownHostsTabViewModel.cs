@@ -213,7 +213,8 @@ public partial class KnownHostsTabViewModel : ViewModelWithLogger
 
             var confirmed = await _dialogService.ShowConfirmation(
                 "Confirm Delete",
-                $"Delete known host '{hostToDelete.Name}'?\n\nMachine ID: {hostToDelete.MachineId}\nVia: {hostToDelete.Via}");
+                $"Delete known host '{hostToDelete.Name}'?\n\nMachine ID: {hostToDelete.MachineId}\nVia: {hostToDelete.Via}",
+                "Delete");
 
             if (confirmed)
             {

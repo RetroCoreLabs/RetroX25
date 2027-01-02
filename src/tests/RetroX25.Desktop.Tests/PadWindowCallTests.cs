@@ -699,7 +699,7 @@ namespace RetroX25.Desktop.Tests
             string? copied = null;
             WaitUntil(() =>
             {
-                System.Threading.Tasks.Task<string?> read = window.Clipboard!.GetTextAsync();
+                System.Threading.Tasks.Task<string?> read = window.Clipboard!.TryGetTextAsync();
                 read.Wait(2000);
                 copied = read.Result;
                 return copied != null && copied.Contains("PAD Client ready");
@@ -1076,7 +1076,7 @@ namespace RetroX25.Desktop.Tests
 
             public void ShowError(string title, string message) { LastError = message; }
 
-            public System.Threading.Tasks.Task<bool> ShowConfirmation(string title, string message) => System.Threading.Tasks.Task.FromResult(true);
+            public System.Threading.Tasks.Task<bool> ShowConfirmation(string title, string message, string action) => System.Threading.Tasks.Task.FromResult(true);
 
             public System.Threading.Tasks.Task<string?> ShowOpenFileDialog(string title, string? filters = null) => System.Threading.Tasks.Task.FromResult<string?>(null);
 

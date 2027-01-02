@@ -20,8 +20,8 @@
     <DockPanel LastChildFill="True">
 
         <Border DockPanel.Dock="Top"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="12,8">
             <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" >
@@ -41,7 +41,7 @@
                 <Button Grid.Row="2" Grid.Column="2" Name="BillButton" Content="Make the bill" Command="{Binding MakeBillCommand}" Margin="0,0,0,4" Width="130"/>
 
                 <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Name="ErrorLine" Text="{Binding ErrorText}"
-                           Foreground="#C00000" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource UiFaultBrush}" TextWrapping="Wrap"/>
             </Grid>
         </Border>
 

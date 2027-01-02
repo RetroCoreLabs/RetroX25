@@ -1,6 +1,7 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:RetroX25.Desktop.ViewModels"
+        xmlns:views="using:RetroX25.Desktop.Views"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
@@ -78,15 +79,15 @@
 
         <!-- Status Bar (docked to bottom): one line, uptime and the plain answer to "is it up?". -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,6">
             <TextBlock FontSize="11" VerticalAlignment="Center">
-                <Run Text="Uptime: " Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                <Run Text="Uptime: " Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 <Run Text="{Binding RuntimeUptime}" FontWeight="SemiBold"/>
                 <Run Text=" | "/>
-                <Run Text="{Binding LinkSummary}" Foreground="{Binding LinkSummaryBrush}" FontWeight="SemiBold"/>
+                <Run Text="{Binding LinkSummary}" views:ThemeColour.Foreground="{Binding LinkSummaryColour}" FontWeight="SemiBold"/>
             </TextBlock>
         </Border>
 
@@ -95,18 +96,18 @@
             <StackPanel Spacing="12">
 
                 <!-- Host Information Section -->
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="12">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Host Information" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Host Information" FontSize="15" FontWeight="SemiBold"/>
                         <TextBlock FontSize="11">
-                            <Run Text="Machine ID: " Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                            <Run Text="Machine ID: " Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                             <Run Text="{Binding LocalMachineId}" FontWeight="SemiBold"/>
-                            <Run Text=" | DTE Address: " Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                            <Run Text=" | DTE Address: " Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                             <Run Text="{Binding LocalDteAddress}" FontWeight="SemiBold"/>
-                            <Run Text=" | Gateway: " Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                            <Run Text=" | Gateway: " Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                             <Run Text="{Binding DefaultGateway}" FontWeight="SemiBold"/>
                         </TextBlock>
                         <TextBlock Text="{Binding SwitchStatus}" FontSize="11" FontWeight="SemiBold"/>
@@ -114,31 +115,31 @@
                 </Border>
 
                 <!-- Interfaces Section -->
-                <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                <Border BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="12">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Interfaces" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Interfaces" FontSize="15" FontWeight="SemiBold"/>
 
                         <ItemsControl ItemsSource="{Binding Interfaces}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                                    <Border BorderBrush="{DynamicResource UiLineBrush}"
                                             BorderThickness="0,1,0,0"
                                             Padding="0,8,0,8"
                                             Margin="0,4,0,0">
                                         <StackPanel Spacing="4">
                                             <!-- One short line: name, where it goes, up or down, data link state, far end -->
                                             <TextBlock FontSize="11">
-                                                <Run Text="[" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                <Run Text="[" Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                                                 <Run Text="{Binding Enabled, Converter={StaticResource BoolToCheckConverter}}" FontWeight="Bold"/>
-                                                <Run Text="] " Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                <Run Text="] " Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                                                 <Run Text="{Binding Name}" FontWeight="SemiBold"/>
                                                 <Run Text=": "/>
                                                 <Run Text="{Binding Details}"/>
                                                 <Run Text=" ["/>
-                                                <Run Text="{Binding Status}" FontWeight="SemiBold" Foreground="{Binding StatusBrush}"/>
+                                                <Run Text="{Binding Status}" FontWeight="SemiBold" views:ThemeColour.Foreground="{Binding StatusColour}"/>
                                                 <Run Text="]"/>
                                                 <Run Text="{Binding LapbPart}"/>
                                                 <Run Text=" → Machine "/>
@@ -153,43 +154,43 @@
                         <TextBlock Text="No interfaces configured"
                                    FontSize="11"
                                    FontStyle="Italic"
-                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   Foreground="{DynamicResource UiTextSecondaryBrush}"
                                    IsVisible="{Binding Interfaces.Count, Converter={StaticResource IntEqualsConverter}, ConverterParameter=0}"/>
                     </StackPanel>
                 </Border>
 
                 <!-- Trunk links: the real state of every XOT peer and every HDLC trunk (connected or LAPB link up, since when, how many failed connects and why, frames and retransmits). -->
                 <Border Name="XotLinksSection"
-                        BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="12"
                         IsVisible="{Binding HasXotSection}">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Trunk links" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Trunk links" FontSize="15" FontWeight="SemiBold"/>
 
                         <!-- The built-in switch's own plumbing as one quiet line; red with the reason only when it fails. -->
                         <TextBlock Name="BuiltInSwitchLine"
                                    Text="{Binding BuiltInLine}"
-                                   Foreground="{Binding BuiltInBrush}"
+                                   views:ThemeColour.Foreground="{Binding BuiltInColour}"
                                    FontSize="11"
                                    IsVisible="{Binding HasBuiltInLine}"/>
 
                         <ItemsControl Name="XotPeerList" ItemsSource="{Binding XotPeers}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:XotPeerLineViewModel">
-                                    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                                    <Border BorderBrush="{DynamicResource UiLineBrush}"
                                             BorderThickness="0,1,0,0"
                                             Padding="0,8,0,8"
                                             Margin="0,4,0,0">
                                         <StackPanel Spacing="2">
                                             <TextBlock FontSize="11">
                                                 <Run Text="{Binding HeadStart}" FontWeight="SemiBold"/>
-                                                <Run Text="{Binding State}" FontWeight="Bold" Foreground="{Binding StateBrush}"/>
+                                                <Run Text="{Binding State}" FontWeight="Bold" views:ThemeColour.Foreground="{Binding StateColour}"/>
                                                 <Run Text="]"/>
                                             </TextBlock>
                                             <TextBlock Text="{Binding Behaviour}" FontSize="11" FontStyle="Italic"
-                                                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                                                       Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                                             <TextBlock Text="{Binding Detail}" FontSize="11" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </Border>
@@ -201,13 +202,13 @@
 
                 <!-- Telnet PAD: off, listening (address, port, sessions) or failed (with the reason, in red). -->
                 <Border Name="TelnetPadSection"
-                        BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                        BorderBrush="{DynamicResource UiLineBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="12">
                     <TextBlock Name="TelnetPadLine"
                                Text="{Binding TelnetPadLine}"
-                               Foreground="{Binding TelnetPadBrush}"
+                               views:ThemeColour.Foreground="{Binding TelnetPadColour}"
                                FontSize="11"
                                TextWrapping="Wrap"/>
                 </Border>

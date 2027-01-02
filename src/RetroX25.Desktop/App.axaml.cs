@@ -10,13 +10,16 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Data.Core;
-using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using RetroFrame.Avalonia.Controls;
+using RetroFrame.Avalonia.Themes;
+using RetroFrame.Storage;
 using RetroIO.Protocols.Link.Lapb;
 using RetroIO.Protocols.X25;
 using RetroIO.Protocols.X25.Common;
@@ -105,46 +108,88 @@ public partial class App : Application
     /// Sets up the desktop app once the Avalonia framework is ready.
     /// </summary>
     /// <remarks>
-    /// On a classic desktop lifetime this turns off Avalonia's own data-annotation validation,
-    /// builds the services with <see cref="ConfigureServices"/>, initializes the
+    /// On a classic desktop lifetime this builds the services with <see cref="ConfigureServices"/>, initializes the
     /// <see cref="IRuntimeService"/> with the registered <see cref="RuntimeConfig"/>, opens
     /// <see cref="MainWindow"/> with its view-model, and hooks shutdown so the runtime is
     /// disposed.
     /// </remarks>
     public override void OnFrameworkInitializationCompleted()
     {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Avoid duplicate validations from both Avalonia and the CommunityToolkit.
-            // More info: https://docs.avaloniaui.net/docs/guides/development-guides/data-validation#manage-validationplugins
-            DisableAvaloniaDataAnnotationValidation();
-
-            // Set up dependency injection
-            var services = new ServiceCollection();
-            ConfigureServices(services);
-            _serviceProvider = services.BuildServiceProvider();
-
-            // Initialize RuntimeService with registered config
-            var runtimeService = _serviceProvider.GetRequiredService<IRuntimeService>();
-            var config = _serviceProvider.GetRequiredService<RuntimeConfig>();
-            runtimeService.Initialize(config);
-
-            // The built-in switch (if the configuration file asks for one) starts AFTER the runtime:
-            // the switch dials the runtime's own XOT listener, and a dialling port that finds nobody
-            // there waits before it tries again. A failure is shown in the main window, not hidden.
-            _serviceProvider.GetRequiredService<EmbeddedSwitchService>().StartIfEnabled();
-
-            // Create main window with DI
-            var mainWindow = new MainWindow
-            {
-                DataContext = _serviceProvider.GetRequiredService<MainWindowViewModel>()
-            };
-
-            desktop.MainWindow = mainWindow;
-            desktop.ShutdownRequested += OnShutdownRequested;
+            // A test without a desktop: the real theme, and nothing read from or written to the user's settings.
+            ThemeManager.Instance.Initialize(this, null, null);
+        }
+        else if (UiSettings.Folders.State == HomeState.Missing)
+        {
+            // The home folder was moved to a place that is not there now (a drive that is not plugged in). The user
+            // chooses first. That question is the only window then, so closing it must not end the program.
+            ThemeManager.Instance.Initialize(this, null, null);
+            desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            _ = AskForHomeThenStartAsync(desktop);
+        }
+        else
+        {
+            Start(desktop);
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private async Task AskForHomeThenStartAsync(IClassicDesktopStyleApplicationLifetime desktop)
+    {
+        if (!await HomeFolderCheck.ResolveMissingHomeAsync(UiSettings.Folders))
+        {
+            desktop.Shutdown();
+            return;
+        }
+
+        Start(desktop);
+        desktop.ShutdownMode = ShutdownMode.OnLastWindowClose;
+        desktop.MainWindow!.Show();
+    }
+
+    // The normal start, once the home folder is there.
+    private void Start(IClassicDesktopStyleApplicationLifetime desktop)
+    {
+        UiSettings.Folders.Create();
+        UiSettings settings = UiSettings.Load(Path.Combine(UiSettings.Folders.Settings, "ui-settings.json"));
+
+        // Before the first window, or it paints once without colours. The first run follows Windows.
+        ThemeManager.Instance.Initialize(this, settings.Theme, choice =>
+        {
+            settings.Theme = choice;
+            settings.Save();
+        });
+
+        // Validation is the CommunityToolkit's alone: Avalonia 12 adds its own data-annotation validator only when
+        // the app asks for it (AppBuilder.WithDataAnnotationsValidation), so there is none to take out any more.
+
+        // Set up dependency injection
+        var services = new ServiceCollection();
+        ConfigureServices(services);
+        _serviceProvider = services.BuildServiceProvider();
+
+        // Initialize RuntimeService with registered config
+        var runtimeService = _serviceProvider.GetRequiredService<IRuntimeService>();
+        var config = _serviceProvider.GetRequiredService<RuntimeConfig>();
+        runtimeService.Initialize(config);
+
+        // The built-in switch (if the configuration file asks for one) starts AFTER the runtime:
+        // the switch dials the runtime's own XOT listener, and a dialling port that finds nobody
+        // there waits before it tries again. A failure is shown in the main window, not hidden.
+        _serviceProvider.GetRequiredService<EmbeddedSwitchService>().StartIfEnabled();
+
+        // Create main window with DI. It opens where it last was; on the first run the placement chooses.
+        var mainWindow = new MainWindow
+        {
+            DataContext = _serviceProvider.GetRequiredService<MainWindowViewModel>()
+        };
+
+        settings.MainWindow ??= new WindowPlacement();
+        settings.MainWindow.Track(mainWindow, _ => settings.Save());
+        desktop.MainWindow = mainWindow;
+        desktop.ShutdownRequested += OnShutdownRequested;
     }
 
     /// <summary>
@@ -246,24 +291,5 @@ public partial class App : Application
         _serviceProvider?.GetService<IRuntimeService>()?.Dispose();
         _serviceProvider?.GetService<EmbeddedSwitchService>()?.Dispose();
         _serviceProvider?.Dispose();
-    }
-
-    private void DisableAvaloniaDataAnnotationValidation()
-    {
-        // Get an array of plugins to remove
-        var dataValidationPluginsToRemove = new List<DataAnnotationsValidationPlugin>();
-        for (int i = 0; i < BindingPlugins.DataValidators.Count; i++)
-        {
-            if (BindingPlugins.DataValidators[i] is DataAnnotationsValidationPlugin plugin)
-            {
-                dataValidationPluginsToRemove.Add(plugin);
-            }
-        }
-
-        // remove each entry found
-        for (int i = 0; i < dataValidationPluginsToRemove.Count; i++)
-        {
-            BindingPlugins.DataValidators.Remove(dataValidationPluginsToRemove[i]);
-        }
     }
 }

@@ -16,8 +16,8 @@
 
         <!-- Top bar: the buttons and the summary. No counters here: they are in the Status window (Ctrl+1). -->
         <Border DockPanel.Dock="Top"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="12,8">
             <StackPanel Spacing="8">
@@ -34,8 +34,8 @@
 
         <!-- Bottom bar: what the last button did -->
         <Border DockPanel.Dock="Bottom"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="12,6">
             <TextBlock Name="ActionText" Text="{Binding ActionText}" FontSize="11"/>
@@ -49,7 +49,7 @@
                          SelectedItem="{Binding SelectedRow, Mode=TwoWay}">
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:LinkRowViewModel">
-                            <TextBlock Text="{Binding Display}" FontFamily="Consolas,Menlo,monospace"/>
+                            <TextBlock Text="{Binding Display}" FontFamily="{DynamicResource UiMonoFont}"/>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
@@ -60,7 +60,7 @@
                 <ScrollViewer>
                     <SelectableTextBlock Name="DetailText"
                                          Text="{Binding DetailText}"
-                                         FontFamily="Consolas,Menlo,monospace"/>
+                                         FontFamily="{DynamicResource UiMonoFont}"/>
                 </ScrollViewer>
             </DockPanel>
         </Grid>

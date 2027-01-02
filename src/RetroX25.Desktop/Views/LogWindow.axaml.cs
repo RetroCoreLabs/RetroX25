@@ -7,6 +7,7 @@
 
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using RetroX25.Desktop.ViewModels;
 
 namespace RetroX25.Desktop.Views;

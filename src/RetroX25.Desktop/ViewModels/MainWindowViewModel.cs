@@ -8,7 +8,6 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
-using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
@@ -82,7 +81,7 @@ public partial class MainWindowViewModel : ViewModelWithLogger
 
     /// <summary>Gets or sets the colour of <see cref="LinkSummary"/>: green when all is up, red when a link is down.</summary>
     [ObservableProperty]
-    private IBrush _linkSummaryBrush = Brushes.Gray;
+    private string _linkSummaryColour = ThemeColour.Quiet;
 
     /// <summary>
     /// Gets the XOT peers shown in the "XOT links" section: one line for every peer that is not part of the
@@ -100,7 +99,7 @@ public partial class MainWindowViewModel : ViewModelWithLogger
 
     /// <summary>Gets or sets the colour of <see cref="BuiltInLine"/>: grey when all is well, red with a reason.</summary>
     [ObservableProperty]
-    private IBrush _builtInBrush = Brushes.Gray;
+    private string _builtInColour = ThemeColour.Quiet;
 
     /// <summary>Gets or sets a value indicating whether the "Trunk links" section has anything to show.</summary>
     [ObservableProperty]
@@ -115,7 +114,7 @@ public partial class MainWindowViewModel : ViewModelWithLogger
 
     /// <summary>Gets or sets the colour of <see cref="TelnetPadLine"/>: grey when off, green when listening, red when it failed.</summary>
     [ObservableProperty]
-    private IBrush _telnetPadBrush = Brushes.Gray;
+    private string _telnetPadColour = ThemeColour.Quiet;
 
     // Reads the XOT links again about once a second. Null where there is no Avalonia application (design time).
     private Avalonia.Threading.DispatcherTimer? _xotTimer;
@@ -395,7 +394,7 @@ public partial class MainWindowViewModel : ViewModelWithLogger
         if (!_runtimeService.IsRunning)
         {
             TelnetPadLine = "Telnet PAD: off";
-            TelnetPadBrush = Brushes.Gray;
+            TelnetPadColour = ThemeColour.Quiet;
             return;
         }
 
@@ -405,9 +404,9 @@ public partial class MainWindowViewModel : ViewModelWithLogger
             TelnetPadLine = status.Text;
         }
 
-        TelnetPadBrush = status.State == TelnetPadState.Failed ? Brushes.Red
-            : status.State == TelnetPadState.Listening ? Brushes.Green
-            : Brushes.Gray;
+        TelnetPadColour = status.State == TelnetPadState.Failed ? ThemeColour.Fault
+            : status.State == TelnetPadState.Listening ? ThemeColour.Good
+            : ThemeColour.Quiet;
     }
 
     /// <summary>
@@ -458,7 +457,7 @@ public partial class MainWindowViewModel : ViewModelWithLogger
 
         HasBuiltInLine = snapshot.HasBuiltIn;
         BuiltInLine = snapshot.BuiltInText;
-        BuiltInBrush = snapshot.BuiltInOk ? Brushes.Gray : Brushes.Red;
+        BuiltInColour = snapshot.BuiltInOk ? ThemeColour.Quiet : ThemeColour.Fault;
         HasXotSection = snapshot.Peers.Count > 0 || snapshot.HasBuiltIn;
     }
 
@@ -630,25 +629,25 @@ public partial class MainWindowViewModel : ViewModelWithLogger
         {
             LinkSummary = down + " link(s) down";
             AllLinksUp = false;
-            LinkSummaryBrush = Brushes.Red;
+            LinkSummaryColour = ThemeColour.Fault;
         }
         else if (checking > 0)
         {
             LinkSummary = "Checking links...";
             AllLinksUp = false;
-            LinkSummaryBrush = Brushes.Gray;
+            LinkSummaryColour = ThemeColour.Quiet;
         }
         else if (up > 0)
         {
             LinkSummary = "All links up";
             AllLinksUp = true;
-            LinkSummaryBrush = Brushes.Green;
+            LinkSummaryColour = ThemeColour.Good;
         }
         else
         {
             LinkSummary = "No links configured";
             AllLinksUp = false;
-            LinkSummaryBrush = Brushes.Gray;
+            LinkSummaryColour = ThemeColour.Quiet;
         }
     }
 
@@ -867,7 +866,8 @@ public partial class MainWindowViewModel : ViewModelWithLogger
         Logger.LogInformation("Exit requested");
         var confirmed = await _dialogService.ShowConfirmation(
             "Exit Application",
-            "Are you sure you want to exit?"
+            "Exit RetroX25?\nThe X.25 links and the built-in switch stop.",
+            "Exit"
         );
 
         if (confirmed)
@@ -1071,7 +1071,7 @@ public partial class InterfaceStatusViewModel : ObservableObject
 
     /// <summary>Gets or sets whether the line is up, down, being checked or disabled.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StatusBrush))]
+    [NotifyPropertyChangedFor(nameof(StatusColour))]
     private LinkHealth _health = LinkHealth.Down;
 
     /// <summary>
@@ -1091,10 +1091,10 @@ public partial class InterfaceStatusViewModel : ObservableObject
     public string LapbPart => LapbState == "N/A" ? string.Empty : " | LAPB link: " + LapbState;
 
     /// <summary>Gets the colour of the status word: green when up, red when down.</summary>
-    public IBrush StatusBrush => Health switch
+    public string StatusColour => Health switch
     {
-        LinkHealth.Up => Brushes.Green,
-        LinkHealth.Down => Brushes.Red,
-        _ => Brushes.Gray
+        LinkHealth.Up => ThemeColour.Good,
+        LinkHealth.Down => ThemeColour.Fault,
+        _ => ThemeColour.Quiet
     };
 }

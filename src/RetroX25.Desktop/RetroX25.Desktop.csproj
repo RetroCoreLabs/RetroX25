@@ -36,7 +36,8 @@
     <PackageReference Include="RetroIO.Protocols.X25.Switch" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
-    <PackageReference Include="MessageBox.Avalonia" />
+    <!-- The shared look of every Retro program: themes, frame, dialogs (repo-standards, UI style guide). -->
+    <PackageReference Include="RetroFrame.Avalonia" />
   </ItemGroup>
 
   <ItemGroup>

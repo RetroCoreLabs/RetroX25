@@ -13,7 +13,6 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
-using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
@@ -397,7 +396,7 @@ public partial class RoutingViewModel : ViewModelWithLogger
         }
 
         bool sure = await _dialogService.ShowConfirmation("Delete switch route",
-            "Delete the built-in switch's route " + (row.Index + 1) + "?\n\n" + row.Match + "\n" + row.Target);
+            "Delete the built-in switch's route " + (row.Index + 1) + "?\n\n" + row.Match + "\n" + row.Target, "Delete");
         if (!sure)
         {
             return;
@@ -1085,7 +1084,7 @@ public partial class RoutingViewModel : ViewModelWithLogger
         }
 
         bool sure = await _dialogService.ShowConfirmation("Delete route",
-            "Delete the route '" + row.Name + "'?\n\n" + row.Match + "\n" + row.Target);
+            "Delete the route '" + row.Name + "'?\n\n" + row.Match + "\n" + row.Target, "Delete");
         if (!sure)
         {
             return;
@@ -1636,14 +1635,15 @@ public sealed partial class RouteRow : ObservableObject
     public string Kind => X121RouteText.KindName(Type);
 
     /// <summary>
-    /// The badge colour of the kind (the WCAG 2.1 AA palette of the documentation diagrams).
+    /// The theme colour of the word on the badge. One of the theme's item colours, which are never green, amber or
+    /// red: those mean a state.
     /// </summary>
-    public IBrush KindBrush => new SolidColorBrush(Color.Parse(KindColour(Type)));
+    public string KindColour => "UiItem" + KindColourName(Type) + "Brush";
 
     /// <summary>
-    /// The badge text colour: dark on the amber badge, white on the others, so the word stays readable.
+    /// The theme colour of the badge behind the word.
     /// </summary>
-    public IBrush KindTextBrush => Type == X121RouteType.Dcc ? Brushes.Black : Brushes.White;
+    public string KindTile => "UiItem" + KindColourName(Type) + "TileBrush";
 
     /// <summary>
     /// The route name.
@@ -1673,26 +1673,25 @@ public sealed partial class RouteRow : ObservableObject
     partial void OnEnabledChanged(bool value) => _owner.SetEnabled(Index, value);
 
     /// <summary>
-    /// The badge colour of a kind.
+    /// Which of the theme's item colours a kind of route has.
     /// </summary>
     /// <param name="type">
     /// The kind.
     /// </param>
     /// <returns>
-    /// A colour as <c>#RRGGBB</c>.
+    /// The name of the item colour: Blue, Indigo, Violet, Teal, Slate, Magenta or Pink.
     /// </returns>
-    public static string KindColour(X121RouteType type)
+    public static string KindColourName(X121RouteType type)
     {
         switch (type)
         {
-            case X121RouteType.Exact: return "#2196F3";
-            case X121RouteType.Hunt: return "#3F51B5";
-            case X121RouteType.Regex: return "#9C27B0";
-            case X121RouteType.Prefix: return "#009688";
-            case X121RouteType.Dnic: return "#4CAF50";
-            case X121RouteType.Dcc: return "#FFA726";
-            case X121RouteType.Default: return "#E91E63";
-            default: return "#757575";
+            case X121RouteType.Exact: return "Blue";
+            case X121RouteType.Hunt: return "Indigo";
+            case X121RouteType.Regex: return "Violet";
+            case X121RouteType.Prefix: return "Teal";
+            case X121RouteType.Dcc: return "Magenta";
+            case X121RouteType.Default: return "Pink";
+            default: return "Slate";
         }
     }
 }

@@ -29,13 +29,13 @@
 
       <StackPanel Orientation="Horizontal" Spacing="6">
         <TextBlock Text="Ports:" VerticalAlignment="Center" />
-        <TextBox Text="{Binding FilterPorts}" Width="70" Watermark="all" />
+        <TextBox Text="{Binding FilterPorts}" Width="70" PlaceholderText="all" />
         <TextBlock Text="Src:" VerticalAlignment="Center" />
-        <TextBox Text="{Binding FilterSrc}" Width="90" Watermark="any" />
+        <TextBox Text="{Binding FilterSrc}" Width="90" PlaceholderText="any" />
         <TextBlock Text="Dst:" VerticalAlignment="Center" />
-        <TextBox Text="{Binding FilterDst}" Width="90" Watermark="any" />
+        <TextBox Text="{Binding FilterDst}" Width="90" PlaceholderText="any" />
         <TextBlock Text="Types:" VerticalAlignment="Center" />
-        <TextBox Text="{Binding FilterPacketTypes}" Width="160" Watermark="all" />
+        <TextBox Text="{Binding FilterPacketTypes}" Width="160" PlaceholderText="all" />
         <Button Content="Apply Filter" Command="{Binding ApplyFilterCommand}" />
         <Button Content="Clear" Command="{Binding ClearPacketsCommand}" />
       </StackPanel>

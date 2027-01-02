@@ -213,7 +213,8 @@ public partial class SerialInterfacesTabViewModel : ViewModelWithLogger
 
             var confirmed = await _dialogService.ShowConfirmation(
                 "Confirm Delete",
-                $"Delete serial interface '{interfaceToDelete.Name}'?\n\nPort: {interfaceToDelete.PortName}\nRemote: {interfaceToDelete.RemoteMachineId}");
+                $"Delete serial interface '{interfaceToDelete.Name}'?\n\nPort: {interfaceToDelete.PortName}\nRemote: {interfaceToDelete.RemoteMachineId}",
+                "Delete");
 
             if (confirmed)
             {

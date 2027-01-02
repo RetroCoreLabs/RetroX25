@@ -548,7 +548,7 @@ namespace RetroX25.Desktop.Tests
                 // The switch's dialling port needs a moment to reach the app's listener.
                 WaitUntil(() => { main.RefreshXotLinks(); return main.HasBuiltInLine && main.BuiltInLine == "Built-in switch: OK"; },
                     "the quiet line to say OK", () => main.BuiltInLine + "\n" + PeerNames(main) + AppLog(provider));
-                Assert.That(main.BuiltInBrush, Is.Not.EqualTo(Avalonia.Media.Brushes.Red), "OK must be quiet, not red");
+                Assert.That(main.BuiltInColour, Is.Not.EqualTo(RetroX25.Desktop.Views.ThemeColour.Fault), "OK must be quiet, not red");
 
                 Assert.That(Peer(main, "XOT_ToSwitch"), Is.Null, "the app's link to the switch must be folded into the quiet line");
                 Assert.That(Peer(main, "XOT_FromSwitch"), Is.Null, "the app's link from the switch must be folded into the quiet line");
@@ -593,7 +593,7 @@ namespace RetroX25.Desktop.Tests
                 WaitUntil(() => { main.RefreshXotLinks(); return main.BuiltInLine.StartsWith("Built-in switch: PROBLEM", StringComparison.Ordinal); },
                     "the quiet line to turn into a problem", () => main.BuiltInLine + "\n" + AppLog(provider));
                 Assert.That(main.BuiltInLine, Does.Contain("link from the switch is not running"));
-                Assert.That(main.BuiltInBrush, Is.EqualTo(Avalonia.Media.Brushes.Red));
+                Assert.That(main.BuiltInColour, Is.EqualTo(RetroX25.Desktop.Views.ThemeColour.Fault));
                 Assert.That(main.HasBuiltInLine, Is.True);
             }
             finally
@@ -634,7 +634,7 @@ namespace RetroX25.Desktop.Tests
                 WaitUntil(() => { main.RefreshXotLinks(); return main.BuiltInLine.StartsWith("Built-in switch: PROBLEM", StringComparison.Ordinal); },
                     "the quiet line to turn into a problem", () => main.BuiltInLine + "\n" + AppLog(provider));
                 Assert.That(main.BuiltInLine, Does.Contain("switch port 0 is not running"));
-                Assert.That(main.BuiltInBrush, Is.EqualTo(Avalonia.Media.Brushes.Red));
+                Assert.That(main.BuiltInColour, Is.EqualTo(RetroX25.Desktop.Views.ThemeColour.Fault));
             }
             finally
             {
@@ -666,7 +666,7 @@ namespace RetroX25.Desktop.Tests
                 Assert.That(main.HasBuiltInLine, Is.True);
                 Assert.That(main.BuiltInLine, Does.StartWith("Built-in switch: PROBLEM - "));
                 Assert.That(main.BuiltInLine, Does.Contain("did not start"));
-                Assert.That(main.BuiltInBrush, Is.EqualTo(Avalonia.Media.Brushes.Red));
+                Assert.That(main.BuiltInColour, Is.EqualTo(RetroX25.Desktop.Views.ThemeColour.Fault));
             }
             finally
             {

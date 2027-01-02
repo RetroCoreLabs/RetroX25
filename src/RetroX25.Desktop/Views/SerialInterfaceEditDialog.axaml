@@ -21,10 +21,10 @@
                     <TextBlock Text="Interface Name:"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding Name}"
-                             Watermark="e.g., Serial0, Serial1"/>
+                             PlaceholderText="e.g., Serial0, Serial1"/>
                     <TextBlock Text="Unique name for this serial interface (e.g., Serial0)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Enabled -->
@@ -36,10 +36,10 @@
                     <TextBlock Text="Serial Port:"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding PortName}"
-                             Watermark="COM1"/>
+                             PlaceholderText="COM1"/>
                     <TextBlock Text="Physical COM port name (e.g., COM1, COM2)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Baud Rate -->
@@ -50,8 +50,8 @@
                               SelectedItem="{Binding BaudRate}"
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Connection speed (9600 or 19200 common for X.25)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Data Bits -->
@@ -64,8 +64,8 @@
                                    FormatString="0"
                                    ShowButtonSpinner="True"/>
                     <TextBlock Text="Number of data bits (typically 8)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Parity -->
@@ -76,8 +76,8 @@
                               SelectedItem="{Binding Parity}"
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Parity checking (typically None for X.25)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Stop Bits -->
@@ -88,8 +88,8 @@
                               SelectedItem="{Binding StopBits}"
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Number of stop bits (typically One)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Framing -->
@@ -100,8 +100,8 @@
                               SelectedItem="{Binding Framing}"
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Byte-stuffed framing over LAPB: Hdlc (RFC 1662) or Slip (RFC 1055)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- X.25 line settings (HDLC only). None has a default: RetroIO refuses a line without them. -->
@@ -112,8 +112,8 @@
                               SelectedItem="{Binding Role}"
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Which end of the cable this side is; the other end must be the opposite"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <StackPanel Spacing="4">
@@ -123,8 +123,8 @@
                               SelectedItem="{Binding StartsLink}"
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Who sends the first SABM; either end may (X.25 2.4.4.1)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <StackPanel Spacing="4">
@@ -134,9 +134,9 @@
                               SelectedItem="{Binding Escaping}"
                               HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Escape control bytes too when something on the path acts on them (such as XON/XOFF)"
-                               FontSize="10"
+                               FontSize="11"
                                TextWrapping="Wrap"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Remote Machine ID -->
@@ -144,10 +144,10 @@
                     <TextBlock Text="Remote Machine ID:"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding RemoteMachineId}"
-                             Watermark="100"/>
+                             PlaceholderText="100"/>
                     <TextBlock Text="X.121 address of remote X.25 system (e.g., 100)"
-                               FontSize="10"
-                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                               FontSize="11"
+                               Foreground="{DynamicResource UiTextSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Description -->
@@ -155,21 +155,21 @@
                     <TextBlock Text="Description (optional):"
                                FontWeight="SemiBold"/>
                     <TextBox Text="{Binding Description}"
-                             Watermark="Description of this interface"
+                             PlaceholderText="Description of this interface"
                              AcceptsReturn="True"
                              TextWrapping="Wrap"
                              Height="60"/>
                 </StackPanel>
 
                 <!-- Validation Error -->
-                <Border Background="#FFFFE0E0"
-                        BorderBrush="#FFFF0000"
+                <Border Background="{DynamicResource UiFaultBackgroundBrush}"
+                        BorderBrush="{DynamicResource UiFaultBrush}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Padding="8"
                         IsVisible="{Binding ValidationError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                     <TextBlock Text="{Binding ValidationError}"
-                               Foreground="#FFCC0000"
+                               Foreground="{DynamicResource UiFaultTextBrush}"
                                TextWrapping="Wrap"/>
                 </Border>
 

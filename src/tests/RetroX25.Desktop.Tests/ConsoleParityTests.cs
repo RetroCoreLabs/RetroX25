@@ -402,7 +402,7 @@ namespace RetroX25.Desktop.Tests
 
             public void ShowError(string title, string message) { LastError = message; ErrorCount++; }
 
-            public System.Threading.Tasks.Task<bool> ShowConfirmation(string title, string message)
+            public System.Threading.Tasks.Task<bool> ShowConfirmation(string title, string message, string action)
             {
                 LastConfirmTitle = title;
                 ConfirmCount++;
@@ -1167,7 +1167,7 @@ namespace RetroX25.Desktop.Tests
             secondPad.Activate();
             // A mouse click on the Status window's button leaves the keyboard focus on that button, and
             // keys go to the focused control, so the focus is cleared and given to this window.
-            statusWindow.FocusManager?.ClearFocus();
+            statusWindow.FocusManager?.Focus(null);
             secondPad.Focus();
             Dispatcher.UIThread.RunJobs();
             secondPad.KeyTextInput("CALL 23600001");

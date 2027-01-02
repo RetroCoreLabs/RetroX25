@@ -9,7 +9,7 @@
         <!-- Header -->
         <TextBlock Grid.Row="0"
                    Text="XOT Interfaces - X.25 over TCP/IP connections to remote X.25 systems"
-                   FontSize="14"
+                   FontSize="15"
                    FontWeight="SemiBold"
                    Margin="0,0,0,12"/>
 
@@ -18,7 +18,7 @@
 
             <!-- List of XOT interfaces -->
             <Border Grid.Column="0"
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    BorderBrush="{DynamicResource UiLineBrush}"
                     BorderThickness="1"
                     CornerRadius="4"
                     Padding="8"
@@ -64,8 +64,8 @@
 
         <!-- Status bar -->
         <Border Grid.Row="2"
-                Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                Background="{DynamicResource UiPanelBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="0,1,0,0"
                 Padding="8,4"
                 Margin="0,12,0,0">
@@ -75,10 +75,10 @@
 
         <!-- Help text -->
         <Border Grid.Row="2"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                BorderBrush="{DynamicResource UiLineBrush}"
                 BorderThickness="1"
                 CornerRadius="4"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                Background="{DynamicResource UiPanelBrush}"
                 Padding="12"
                 Margin="0,-80,0,44"
                 IsVisible="{Binding XotInterfaces.Count, Converter={x:Static StringConverters.IsNullOrEmpty}}">
@@ -88,13 +88,13 @@
                            FontSize="13"/>
                 <TextBlock TextWrapping="Wrap"
                            FontSize="11"
-                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                           Foreground="{DynamicResource UiTextSecondaryBrush}">
                     XOT (X.25 over TCP) interfaces provide TCP/IP connections to remote X.25 systems.
                     Each XOT interface can operate as a client (connecting to remote) or server (accepting connections).
                 </TextBlock>
                 <TextBlock TextWrapping="Wrap"
                            FontSize="11"
-                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                           Foreground="{DynamicResource UiTextSecondaryBrush}">
                     Click "Add" to configure a new XOT interface.
                 </TextBlock>
             </StackPanel>

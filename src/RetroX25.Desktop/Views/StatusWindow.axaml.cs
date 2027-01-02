@@ -31,8 +31,6 @@ namespace RetroX25.Desktop.Views;
 /// </remarks>
 public partial class StatusWindow : Window
 {
-    private static readonly FontFamily NumberFont = new FontFamily("Consolas,Courier New");
-
     // The counters table and the accounts table, each with what it was built from and its cells.
     private readonly TableOnScreen _counters = new TableOnScreen("TableHost", string.Empty, "Counter");
     private readonly TableOnScreen _accounts = new TableOnScreen("AccountsHost", "Account", "Account figure");
@@ -165,7 +163,7 @@ public partial class StatusWindow : Window
         {
             StackPanel head = new StackPanel { Margin = new Thickness(8, 0, 0, 6), HorizontalAlignment = HorizontalAlignment.Right };
             head.Children.Add(new TextBlock { Name = screen.NamePrefix + "Header_" + c, Text = table.Headers[c], FontWeight = FontWeight.SemiBold, HorizontalAlignment = HorizontalAlignment.Right });
-            head.Children.Add(new TextBlock { Text = table.Kinds[c], FontSize = 10, Opacity = 0.6, HorizontalAlignment = HorizontalAlignment.Right });
+            head.Children.Add(new TextBlock { Text = table.Kinds[c], FontSize = 11, Opacity = 0.6, HorizontalAlignment = HorizontalAlignment.Right });
             grid.Children.Add(Place(head, gridRow, c + 1, 1));
         }
 
@@ -181,7 +179,7 @@ public partial class StatusWindow : Window
                 gridRow++;
                 grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
                 grid.Children.Add(Place(
-                    new TextBlock { Text = section, FontWeight = FontWeight.SemiBold, FontSize = 14, Margin = new Thickness(0, 12, 0, 4) },
+                    new TextBlock { Text = section, FontWeight = FontWeight.SemiBold, FontSize = 15, Margin = new Thickness(0, 12, 0, 4) },
                     gridRow, 0, columns + 1));
             }
 
@@ -191,14 +189,14 @@ public partial class StatusWindow : Window
             {
                 Name = screen.NamePrefix + "Label_" + r,
                 Text = row.Label,
-                FontSize = 12,
+                FontSize = 13,
                 Margin = new Thickness(0, 1, 12, 1)
             };
             if (row.IsProblem)
             {
                 // A counter of something going wrong has a red name. (A null brush would make the
                 // text invisible, so the colour is only set when it is wanted.)
-                label.Foreground = Brushes.Red;
+                ThemeColour.SetForeground(label, ThemeColour.Fault);
             }
 
             grid.Children.Add(Place(label, gridRow, 0, 1));
@@ -209,11 +207,11 @@ public partial class StatusWindow : Window
                 TextBlock cell = new TextBlock
                 {
                     Name = screen.NamePrefix + "Cell_" + r + "_" + c,
-                    FontFamily = NumberFont,
-                    FontSize = 12,
+                    FontSize = 13,
                     Margin = new Thickness(8, 1, 0, 1),
                     HorizontalAlignment = HorizontalAlignment.Right
                 };
+                cell.Classes.Add("mono");
                 SetCell(cell, row.Cells[c], row.IsProblem);
                 rowCells[c] = cell;
                 grid.Children.Add(Place(cell, gridRow, c + 1, 1));
@@ -234,12 +232,12 @@ public partial class StatusWindow : Window
         cell.Opacity = none ? 0.4 : 1.0;
         if (isProblem && !none && text != "0")
         {
-            cell.Foreground = Brushes.Red;
+            ThemeColour.SetForeground(cell, ThemeColour.Fault);
         }
         else
         {
             // Back to the theme's own text colour.
-            cell.ClearValue(TextBlock.ForegroundProperty);
+            ThemeColour.SetForeground(cell, null);
         }
     }
 
